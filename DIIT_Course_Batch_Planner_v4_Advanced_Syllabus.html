@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIIT Course & Batch Planner v4 — Advanced Syllabus Studio</title>
+<style>
+:root{--ink:#1f2937;--bg:#f3f4f6;--card:#fff;--navy:#1f3864;--line:#c9ced6;--yel:#fff7d6}
+@media(prefers-color-scheme:dark){:root{--ink:#e5e7eb;--bg:#111827;--card:#1f2937;--line:#4b5563;--yel:#3b3416}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:600}
+button.d{background:#b91c1c;color:#fff}select{padding:6px;border-radius:6px;min-width:150px}header select{background:#fff;color:#1f2937}
+main{max-width:1000px;margin:14px auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px;color:var(--navy)}@media(prefers-color-scheme:dark){h2{color:#93c5fd}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
+input[type=text],input[type=date],select.f,textarea{width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--yel)}
+.days label{display:inline-block;margin:0 10px 0 0;font-weight:400;font-size:13px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:3px 5px;vertical-align:middle}
+th{background:var(--navy);color:#fff;font-size:12px}
+.ex td{padding:2px}.ex input{padding:3px}
+.w{color:#b91c1c;font-weight:600}.ok{color:#15803d;font-weight:600}
+.doc{background:#fff;color:#000;padding:6px;overflow-x:auto}
+table.g10{width:723px;table-layout:fixed;border-collapse:collapse;font:11px Calibri,Carlito,Arial,sans-serif;margin:0 auto}
+.g10 td,.g10 th{border:1px solid #000;padding:2px 4px;color:#000;background:#fff;overflow:hidden}
+.g10 .ttl{font:700 16px Calibri,Carlito,Arial,sans-serif;text-align:center;height:54px;position:relative}
+.logo{position:absolute;right:6px;top:5px;height:44px}
+.lb{font-weight:700}.ct{text-align:center}.g10 th{font-size:9px;font-weight:700}
+.v{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;white-space:nowrap}
+.mh{font:700 15px Calibri,Carlito,Arial,sans-serif;padding:0 3px!important}
+.lec{text-align:center;font-weight:700;font-size:9px}.xr{font-weight:700;text-align:center}
+.g10 tr.sp td{border:0;height:14px;padding:0}.g10 td.nb{border:0}
+.g10 tr.px td{background:#fde4d6;font-weight:700}
+nav{display:flex;gap:4px}nav button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}nav button.on{background:#fff;color:var(--navy)}
+button.b{background:var(--navy);color:#fff}.view[hidden]{display:none}code{background:rgba(120,130,150,.2);padding:0 3px;border-radius:3px}
+#bl th,#bl td{font-size:12px;white-space:nowrap}#bl button{padding:3px 8px;font-size:12px;border:1px solid var(--line)}#bl button.d{border:0}
+@page{size:A4;margin:8mm}.ed{outline:1px dashed #6b8ce6;outline-offset:1px;min-width:10px;display:inline-block;cursor:text}.ed:empty:before{content:"✎";opacity:.5}.ed:focus{background:#fff3b0;outline:2px solid #2563eb}.tb{display:block;margin-top:2px}.tb button{font-size:10px;padding:0 3px;margin:1px;border:1px solid #999;background:#fff;color:#000;border-radius:3px;font-weight:400;cursor:pointer}.pc{margin-top:16px!important}
+
+.studio-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.studio-actions button{border:1px solid var(--line)}
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.studio-grid .wide{grid-column:1/-1}
+.studio-grid textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--yel);font:inherit}
+.studio-grid input,.studio-grid select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--yel)}
+.studio-module{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+.studio-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.8}
+@media(max-width:620px){.studio-grid{grid-template-columns:1fr}.studio-grid .wide{grid-column:auto}}
+
+@media print{.ed{outline:none}.ed:empty:before{content:""}.tb{display:none}tbody.k{break-inside:avoid;page-break-inside:avoid}.v{writing-mode:horizontal-tb!important;transform:none!important;white-space:normal!important;font-size:7px}.logo{position:static!important;float:right;height:38px}.g10 .ttl{height:auto!important}.g10 td,.g10 th{overflow:visible!important}.g10 tr{page-break-inside:avoid}table.g10{width:100%!important}.doc{padding:0;overflow:visible}header,.noprint{display:none}body{background:#fff;color:#000}.card{border:0;padding:0}main{max-width:none}td,th{border-color:#000}}
+.mod{border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px}.mod summary{cursor:pointer}.ses{border-left:3px solid var(--navy);padding:6px 10px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}.row .grow{flex:1;min-width:200px}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#v-m button{border:1px solid var(--line);font-size:13px}#v-m button.d{background:#b91c1c}#v-m input,#v-m textarea,#v-m select{padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--yel)}
+#fab{position:fixed;right:14px;bottom:14px;display:flex;gap:6px;z-index:9}#fab button,#dlg button,#grid button{border:1px solid var(--line)}#fab button{box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#dlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}#dtv{padding:6px}.dt{cursor:pointer;border-bottom:1px dotted #2563eb}@media print{.dt{border:0}#fab{display:none}}
+#grid input,#grid textarea,#grid select,#gk{padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--yel)}#grid select{min-width:90px}#grid th input{color:var(--ink)}#grid tr.g-h td{background:rgba(80,120,200,.18)}#grid td{vertical-align:top}
+main{padding-bottom:60px!important}
+.ub{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:6px 0;background:var(--card)}.ub button{border:1px solid var(--line)!important}@media print{.ub{display:none}}
+</style></head><body>
+<header class="noprint"><h1>DIIT Course & Batch Planner <small style="font-weight:400;opacity:.8">· v4 Advanced Syllabus Studio</small></h1>
+<nav><button data-v="b">Batches</button><button data-v="p">Batch plan</button><button data-v="m">Modules &amp; exams</button><button data-v="s">Syllabus</button></nav>
+<button id="undo" title="Undo the last change">↶ Undo</button><button id="redo" title="Redo">↷ Redo</button><button id="bk" title="Save all your data to a file">Backup</button><button id="rs" title="Load a backup file">Restore</button><input type="file" id="rsf" accept=".json" hidden>
+<select id="sel" title="Current batch"></select><button id="nb">＋ Start new batch</button></header>
+<main>
+<section class="view" id="v-b"><div class="card"><h2>All batches</h2><p style="margin:0 0 8px;opacity:.8">Every batch you create is listed here. Click Open to edit its dates, lecturers and exams.</p><div style="overflow-x:auto"><table id="bl"></table></div></div></section>
+<section class="view" id="v-m" hidden>
+<div class="card"><h2>Modules, exams and assignments</h2><label>What are you editing?</label><select class="f" id="mt"></select><p id="mnote" style="font-size:13px"></p></div>
+<div class="card"><h2>Modules and sessions</h2><div class="bar"><button class="b" data-op="madd" data-i="0">＋ Add module</button><button class="b" data-op="rm" data-i="0">Renumber modules 1, 2, 3…</button><button class="b" data-op="rs" data-i="0">Renumber sessions</button></div><p style="font-size:12px;opacity:.8">Click a module to open it. Changes save as soon as you leave a box.</p><div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div id="mmods"></div></div>
+<div class="card"><h2>Exams</h2><div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div style="overflow-x:auto"><table class="ex" id="mex"></table></div><div class="bar"><button class="b" data-op="xadd" data-i="0">＋ Add exam</button><button class="b" data-op="rx" data-i="0">Renumber exams</button></div></div>
+<div class="card"><h2>Assignments</h2><div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div style="overflow-x:auto"><table class="ex" id="mas"></table></div><div class="bar"><button class="b" data-op="aadd" data-i="0">＋ Add assignment</button></div></div>
+<div class="card"><h2>Orientation and final project</h2><div id="mother"></div></div>
+<div class="card" id="mpcard"><h2>Practical calendar (this batch)</h2><div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div style="overflow-x:auto"><table class="ex" id="mpr"></table></div><div class="bar"><button class="b" data-op="padd" data-i="0">＋ Add practical row</button><button class="b" data-op="prest" data-i="0" id="mprr" hidden></button></div></div>
+</section>
+<section class="view" id="v-s" hidden><div class="card"><h2>Syllabus / course editor</h2>
+<p style="margin:0 0 8px;opacity:.85">Create a syllabus for any course. Each syllabus has its own title, logo, topics, time allocation and default weekly schedule. Batches pick the syllabus they follow.</p>
+<div class="g"><div><label>Syllabus</label><select class="f" id="ssel"></select></div><div><label>Syllabus name</label><input type="text" id="sname"></div>
+<div><label>Course title (printed on the lesson plan)</label><input type="text" id="stitle"></div><div><label>Subtitle</label><input type="text" id="ssub"></div></div>
+<p><button id="snew" class="b">＋ Create new syllabus</button> <button id="scopy" class="b">Copy this syllabus</button> <button id="sdel" class="d">Delete syllabus</button> <span id="sinfo" style="opacity:.8"></span></p>
+<p><label>Logo (shown top-right of the lesson plan)</label><img id="slp" alt="" style="height:36px;vertical-align:middle;background:#fff;margin-right:8px"> <input type="file" id="slogo" accept="image/*"> <button id="slc">Remove logo</button></p>
+<div class="card" id="courseStudio">
+<h2>Advanced course design studio</h2>
+<p style="margin:0 0 10px;opacity:.82">Build a complete syllabus from a blank course or a template. These details are saved with the selected syllabus and stay separate from batch scheduling.</p>
+<div class="studio-actions">
+<button type="button" class="b" id="blankCourse">＋ Start from blank</button>
+<button type="button" id="templateCourse">Use course template</button>
+<button type="button" id="exportCourse">Export syllabus JSON</button>
+<button type="button" id="importCourse">Import syllabus JSON</button>
+<button type="button" id="previewCourse">Preview full syllabus</button>
+<input type="file" id="courseFile" accept=".json,application/json" hidden>
+</div>
+<div class="studio-grid">
+<div><label>Course code</label><input type="text" id="cm-code" placeholder="e.g. DIIT-01"></div>
+<div><label>Qualification / award</label><input type="text" id="cm-award" placeholder="e.g. Diploma in Information Technology"></div>
+<div><label>Academic level</label><input type="text" id="cm-level" placeholder="e.g. Level 3"></div>
+<div><label>Duration</label><input type="text" id="cm-duration" placeholder="e.g. 6 months / 24 weeks"></div>
+<div><label>Total credits</label><input type="number" id="cm-credits" min="0" step="0.5" placeholder="Optional"></div>
+<div><label>Delivery mode</label><select id="cm-mode"><option value="">Select mode</option><option>On-campus</option><option>Online</option><option>Blended</option><option>Practical / workshop</option></select></div>
+<div><label>Course owner / department</label><input type="text" id="cm-owner" placeholder="Department or institution"></div>
+<div><label>Syllabus version</label><input type="text" id="cm-version" placeholder="e.g. 1.0"></div>
+<div><label>Effective date</label><input type="date" id="cm-effective"></div>
+<div><label>Approval status</label><select id="cm-status"><option>Draft</option><option>Under review</option><option>Approved</option><option>Archived</option></select></div>
+</div>
+<div class="studio-grid">
+<div class="wide"><label>Course description</label><textarea id="cm-description" rows="3" placeholder="What is this course about?"></textarea></div>
+<div class="wide"><label>Course aim / purpose</label><textarea id="cm-aim" rows="3" placeholder="Explain the overall purpose of the course."></textarea></div>
+<div class="wide"><label>Target learners</label><textarea id="cm-audience" rows="2" placeholder="Who should take this course?"></textarea></div>
+<div class="wide"><label>Entry requirements / prerequisites</label><textarea id="cm-prereq" rows="2" placeholder="Prior knowledge, qualifications or experience."></textarea></div>
+<div class="wide"><label>Course learning outcomes</label><textarea id="cm-outcomes" rows="5" placeholder="One measurable learning outcome per line. Start with action verbs such as explain, apply, design, evaluate..."></textarea></div>
+<div class="wide"><label>Teaching and learning approach</label><textarea id="cm-methods" rows="3" placeholder="Lectures, demonstrations, guided practice, projects, independent study..."></textarea></div>
+<div class="wide"><label>Assessment strategy and weighting</label><textarea id="cm-assessment" rows="4" placeholder="Example: Practical assignments 30%; examinations 30%; final project 40%. Explain assessment methods and pass requirements."></textarea></div>
+<div class="wide"><label>Learning resources / recommended references</label><textarea id="cm-resources" rows="4" placeholder="Books, websites, software, equipment, labs and other learning resources."></textarea></div>
+<div class="wide"><label>Quality assurance / review notes</label><textarea id="cm-quality" rows="2" placeholder="Review cycle, moderation, approval notes..."></textarea></div>
+</div>
+<div class="studio-module">
+<div class="row"><div class="grow"><h3 style="margin:8px 0">Module specification</h3><p style="margin:0;opacity:.8;font-size:12px">Select a module to define its outcomes, learning activities, assessment evidence and resources.</p></div><div><label>Module</label><select id="cm-module"></select></div></div>
+<div class="studio-grid">
+<div class="wide"><label>Module summary</label><textarea id="mm-summary" rows="2" placeholder="Brief module description"></textarea></div>
+<div class="wide"><label>Module learning outcomes</label><textarea id="mm-outcomes" rows="4" placeholder="One measurable outcome per line"></textarea></div>
+<div class="wide"><label>Teaching and learning activities</label><textarea id="mm-activities" rows="3" placeholder="Lectures, labs, demonstrations, group tasks..."></textarea></div>
+<div class="wide"><label>Assessment evidence</label><textarea id="mm-evidence" rows="3" placeholder="What evidence demonstrates achievement?"></textarea></div>
+<div class="wide"><label>Module resources / software</label><textarea id="mm-resources" rows="3" placeholder="Required tools, books, software, equipment..."></textarea></div>
+</div>
+</div>
+<div class="studio-foot"><span id="studioStatus">Changes save automatically.</span><span id="studioStats"></span></div>
+</div>
+</div>
+<div class="card"><h2>Time allocation</h2>
+<p style="margin:0 0 8px;opacity:.85">Set the hours for every session. A session is one teaching block; sessions are packed into class days using the batch's "lecture hours per class day". Change one row to update all its sessions.</p>
+<div class="g"><div><label>Default lecture hours per class day</label><input type="number" id="shpd" min="1" max="12" step="0.5"></div><div><label>Default practical hours per practical day</label><input type="number" id="sph" min="0.5" max="12" step="0.5"></div></div>
+<p><label>Default lecture days for new batches</label><span class="days" id="sld"></span></p><p><label>Default practical day(s) for new batches</label><span class="days" id="spd"></span></p>
+<div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div style="overflow-x:auto"><table class="ex" id="sh"></table></div></div>
+<div class="card" id="gcard"><h2>Syllabus builder</h2>
+<p style="margin:0 0 8px;opacity:.85">One row per module, session, exam or assignment. A session belongs to the module row above it.</p>
+<div class="bar">Row type to insert: <select id="gk" style="min-width:130px;border:1px solid var(--line)"><option value="s">Session</option><option value="h">Module</option><option value="x">Exam</option><option value="a">Assignment</option><option value="o">Orientation</option><option value="f">Final project</option></select><button class="b" data-gop="add">＋ Add row at end</button><button class="b" data-gop="col">＋ Insert column</button><button class="b" id="gbatch">Start a batch with this syllabus</button></div>
+<div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div style="overflow:auto;max-height:70vh"><table class="ex" id="grid"></table></div></div>
+<details class="card"><summary><b>Advanced: edit the syllabus as text</b></summary>
+<label>Syllabus text – one line per item</label>
+<textarea id="stx" rows="22" spellcheck="false" style="font:12px/1.4 Consolas,monospace;background:var(--card)"></textarea>
+<p style="font-size:12px;opacity:.85;margin:6px 0"><b>Format:</b> <code>* Orientation Program | 3</code> · <code># Module 3: Name</code> (you can write Unit, Subject… instead of Module) · <code>@ S 05 | 3</code> starts a session of 3 hours, and the lines under it are its topics · <code>! Exam 1, 2</code> exam row · <code>$ Releasing Final Project</code> · <code>% 2 | Assignment title</code> assignment of module 2.</p>
+<p><button id="ssave" class="b">Save topics</button> <span id="smsg"></span></p></details></section>
+<section class="view" id="v-p" hidden>
+<div class="card noprint setup"><h2>Batch setup</h2>
+<div class="g">
+<div><label>Batch name</label><input type="text" id="name"></div>
+<div><label>Start day</label><input type="date" id="start"></div>
+<div><label>Intake</label><input type="text" id="intake"></div>
+<div><label>Batch code</label><input type="text" id="code"></div>
+<div><label>Syllabus</label><select class="f" id="syl"></select></div>
+<div><label>Coordinator</label><input type="text" id="coord"></div>
+<div><label>2nd marker (assignments)</label><input type="text" id="mk2"></div>
+<div><label>Lecture hours per class day (e.g. 3, 4.5, 6, 7.5)</label><input type="number" id="hpd" min="1" max="12" step="0.5"></div>
+<div><label>Practical hours per practical day</label><input type="number" id="ph" min="0.5" max="12" step="0.5"></div>
+</div>
+<p><label>Lecture days (1, 2 or 3 days a week)</label><span class="days" id="ld"></span></p>
+<p><label>Practical day(s)</label><span class="days" id="pd"></span></p>
+<div class="g"><div><label>Holidays / no-class dates (YYYY-MM-DD, one per line)</label><textarea id="hol" rows="4"></textarea></div>
+<div><label>Exam dates (assigned by management – must be a practical day)</label>
+<table class="ex" id="ex"></table></div></div>
+<p id="warn"></p></div>
+<div class="card noprint"><h2>Assign modules to lecturers</h2>
+<p style="margin:0 0 8px">Quick assign: modules <input type="text" id="af" size="3" style="width:50px"> to <input type="text" id="at" size="3" style="width:50px"> → <input type="text" id="al" list="ll" placeholder="Lecturer name" style="width:200px"> <button id="ab" class="b">Assign</button> &nbsp;or edit each module below.</p>
+<div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><datalist id="ll"></datalist><table class="ex" id="lt"></table></div>
+<div class="card"><div class="noprint" style="margin-bottom:8px"><button id="em" class="b">✏ Edit document: OFF</button> <span id="et" hidden><button data-top="mod">＋ Module</button> <button data-top="exam">＋ Exam row</button> <button data-top="asg">＋ Assignment</button> <button data-top="padd">＋ Practical row</button> <button data-top="rst" class="d">Reset edits</button> <span style="font-size:12px;opacity:.85">Click any dashed cell to edit it. Click any date to change it. Turn edit mode off before printing.</span></span><br><br><button onclick="print()" style="background:var(--navy);color:#fff">Print / Save as PDF</button> <button onclick="csv()" style="background:var(--navy);color:#fff">Download CSV (Excel)</button> <span style="font-size:12px;opacity:.85">In the print window set Destination to <b>Save as PDF</b> (not “Microsoft Print to PDF”).</span></div>
+<div class="ub noprint"><button type="button" data-u="u">↶ Undo</button><button type="button" data-u="r">↷ Redo</button></div><div id="out"></div></div>
+</section></main>
+<div id="fab" class="noprint"><button id="undo2">↶ Undo</button><button id="redo2">↷ Redo</button></div>
+<dialog id="dlg" class="noprint"><h2>Change date</h2><input type="date" id="dtv">
+<p><label style="font-weight:400"><input type="checkbox" id="dtf"> Move all the dates after this one too</label></p>
+<div class="bar"><button id="dtok" class="b">Apply</button><button id="dtauto">Back to automatic</button><button id="dtno">Cancel</button></div></dialog>
+<script>
+const SYL0=[{"o":1,"hr":3},{"h":1,"m":1,"n":"Information Technology Concepts"},{"s":"S 01","m":1,"t":["1.1 A Computer System","1.2 Information Technology (IT)","1.3 Hardware, Software, Firmware and Liveware","1.4 Types of Computers"],"hr":6.0},{"s":"S 02","m":1,"t":["1.5 Basic Hardware Elements","1.6 Input Devices","1.7 Output Devices","1.8 Input Output Devices"],"hr":3.0},{"s":"S 03","m":1,"t":["1.9 Storage Devices","1.10 Cloud Storage","1.11 The use of IT in everyday life","1.12 Introduction to windows 11"],"hr":6.0},{"h":1,"m":2,"n":"Enhansing Productivity with Microsoft Office"},{"s":"S 04","m":2,"t":["2.1 Introduction","2.2 Opening Microsoft Word 365","2.3 Microsoft Word Interface Overview","2.4 Creating a New Blank Document"],"hr":1.0},{"s":"S 05","m":2,"t":["2.5. Saving a Document in Microsoft Word","2.6 Opening a Saved Document","2.7 Pin Frequently Used Files","2.8 Closing a Document"],"hr":1.0},{"s":"S 06","m":2,"t":["2.9 Quick Access Toolbar","2.10 The Ribbon","2.11 Contexual Tabs","2.12 Status Bar","2.13 Mini Toolbar","2.14 Select Data"],"hr":3.0},{"s":"S 07","m":2,"t":["2.15 Formatting with the Ribbon","2.16 Inserting Objects with the Ribbon","2.17 Changing the Page Layout"],"hr":3.5},{"s":"S 07","m":2,"t":["2.18 Checking Spelling and Grammer","2.19 Printing your Document"],"hr":2.5},{"s":"S 08","m":2,"t":["2.20 Mail Merge","2.21 Exit MS Word 365","2.22 Shortcut Keys"],"hr":1.0},{"s":"S 08","m":2,"t":["2.23 Introduction","2.24 Opening Excel 365","2.25 Creating a New Workbook","2.26 Microsoft Excel 365 Interface","2.27 Closing the Excel Application","2.28 Opening an Existing Workbook","2.29 Saving a Workbook","2.30 Editing Text","2.31 Shortcut Keys"],"hr":2.0},{"s":"S 09","m":2,"t":["2.32 Selecting Cells","2.33 Format Painter","2.34 Copying, Moving, or Deleting Text","2.35 Undo and Redo","2.36 Working with WorkSheet","2.37 Formatting Numbers","2.38 Using Borders"],"hr":5.5},{"s":"S 09","m":2,"t":["2.39 Text, Values, Formulas, and Functions","2.40 Basic Functions","2.41 Excel Charts","2.37 Page Setup"],"hr":3.5},{"s":"S 10","m":2,"t":["2.43 Opening PowerPoint 365","2.44 Normal View Panes","2.45 Creating Presentations","2.46 Saving a Presentation","2.47 Closing a Presentation","2.48 Adjust Settings","2.49 Toolbar","2.50 Presentation Views","2.51 Adding a New Slide","2.52 Changing Background Color","2.53 PowerPoint Design Ideas","2.54 Master Slide","2.55 Bulleted and Numbered Lists","2.51 Pictures"],"hr":3.0},{"s":"S 11","m":2,"t":["2.52 Tables, Charts, and Shapes","2.53 Changing Color Theme","2.54 Animations","2.55 Transitions","2.56 Action Buttons","2.57 Preparing Outputs","2.58 Printing","2.59 Hiding and Showing Slides","2.60 Microsoft 365 Copilot","2.61 Smart Fill in Excel","2.62 PowerPoint Designer","2.63 Ethical Use of AI in Office Tools"],"hr":6.0},{"x":[1,2]},{"h":1,"m":3,"n":"Hardware and Networking Technologies"},{"s":"S 12","m":3,"t":["3.1 CPU","3.2 Motherboards","3.3 Motherboard components","3.4 RAM and ROM","3.5 Cache Memory","3.6 Expansion Cards","3.7 Hard Disk Drive (HDD)","3.8 Operating Systems","3.9 Network Devices"],"hr":6.0},{"s":"S 13","m":3,"t":["3.10 Basic type of transmission media","3.11 Characteristics of Transmission Media"],"hr":2.0},{"s":"S 13","m":3,"t":["3.12 What is a network?","3.13 Types of networks"],"hr":2.0},{"s":"S 13","m":3,"t":["3.14 Network Models"],"hr":1.0},{"s":"S 13","m":3,"t":["3.15 Network Topologies"],"hr":1.0},{"h":1,"m":4,"n":"Internet, Email & Web Design"},{"s":"S 14","m":4,"t":["4.1 Introduction to the Internet","4.2 The Internet and World Wide Web","4.3 Email","4.4 Security Attacks on the Internet","4.5 Preventing Internet Security Attacks"],"hr":6.5},{"s":"S 14","m":4,"t":["4.6 Privacy on the Internet","4.7 What is E-Business?","4.8 What is a Shopping Cart?","4.9 Online Payment Methods"],"hr":5.5},{"s":"S 15","m":4,"t":["4.10 HTML (Hypertext Markup Language)","4.11 Tags, Attributes, and Elements"],"hr":4.0},{"s":"S 15","m":4,"t":["4.12 Page Titles"],"hr":2.0},{"s":"S 15","m":4,"t":["4.13 List & Tables"],"hr":2.0},{"s":"S 15","m":4,"t":["4.14 Website Hosting and Building Tools","4.15 Using Wix to Build Websites"],"hr":4.0},{"h":1,"m":5,"n":"Graphics & Multimedia"},{"s":"S 16","m":5,"t":["5.1 Canva (Introduction)","5.1.1 Logging into Canva","5.1.2 Choosing a Template","5.1.3 Canva Editor","5.1.4 Open and Edit your Design","5.1.5 Using the Canva Sidebar","5.1.6 Save and download your design piece","5.1.7 Share your design"],"hr":3.0},{"s":"S 17","m":5,"t":["5.2 AI Tools for Graphics & Multimedia","5.2.1 Suno AI – Audio / Music Generation"],"hr":4.5},{"s":"S 17","m":5,"t":["5.2.2 Deep Dream AI – AI Art & Image Generation","5.2.3 Runway ML – AI Video Generation"],"hr":4.5},{"s":"S 18","m":5,"t":["5.3 Modern Multimedia Editing Tools","5.3.1 Wondershare Filmora","5.3.2 VN (VlogNow) Video Editor"],"hr":6.0},{"x":[3,4,5]},{"h":1,"m":6,"n":"Artificial Intelligence"},{"s":"S 19","m":6,"t":["6.1 How AI Works","6.2 The Many Faces of AI","6.3 What Powers AI"],"hr":6.0},{"s":"S 20","m":6,"t":["6.4 Prompt Engineering","6.4.1 Creating a Good Prompt"],"hr":4.5},{"s":"S 20","m":6,"t":["6.4.2 Review and Refine the Output","6.4.3 Making the Most of Prompt Engineering"],"hr":4.5},{"s":"S 21","m":6,"t":["6.5 AI in Everyday Life","6.5.1 Applications of AI in Various Fields"],"hr":4.0},{"s":"S 21","m":6,"t":["6.5.2 Usable AI Tools and their practice"],"hr":2.0},{"s":"S 22","m":6,"t":["6.6 AI vs Human Emotion","6.7 Limitations of AI","6.8 Responsible AI Use and Ethics","6.9 Human and AI Collaboration","6.10 Future of AI and Career Opportunities"],"hr":10.5},{"h":1,"m":7,"n":"Software Engineering"},{"s":"S 23","m":7,"t":["7.1 What is software?","7.1.1 Classification of Software","7.1.2 Types of software","7.1.3 Software product attributes","7.2 Software Development Process","7.2.1 Waterfall Model","7.2.2 Evolutionary & Throw-Away Prototyping","7.2.3 Agile Methodology"],"hr":12.0},{"s":"S 24","m":7,"t":["7.3 Program Designing","7.3.1 Armature and Professional Software Development","7.3.2 A brief history of software design","7.3.3 Programming as an Art Form","7.3.4 Structured Programming","7.4 Program Designing Tools","7.4.1 Flowcharts"],"hr":3.0},{"s":"S 24","m":7,"t":["7.5 Pseudocodes","7.5.1 Data Declaration, Data types, Data usage and Data scope","7.5.2 Data Types","7.5.3 Data Usage","7.5.4 Data Scope","7.5.5 Data declaration within a program","7.5.6 Control Constructs","7.5.7 Procedures and functions"],"hr":3.0},{"s":"S 25","m":7,"t":["7.6 Object Oriented Concepts","7.6.1 What is a Class","7.6.2 Inheritance","7.6.3 Encapsulation","7.6.4 Associations","7.6.5 Aggregation","7.6.6 Polymorphism"],"hr":11.5},{"s":"S 25","m":7,"t":["7.7 Unified Modelling Language - UML","7.7.1 Use Case Diagram"],"hr":3.5},{"s":"S 26","m":7,"t":["7.8 Testing","7.8.1 Unit Testing","7.8.2 System Testing","7.8.3 Test Plan","7.9 Documentation","7.9.1 Documentation for Programmers","7.9.2 Documentation for Users"],"hr":7.0},{"s":"S 26","m":7,"t":["7.10 AI in Software Development for Planning","7.10.1 What is ClickUp AI?"],"hr":2.0},{"h":1,"m":8,"n":"Programming with Python"},{"s":"S 27","m":8,"t":["8.1 Introduction","8.1.1 Features of Python","8.1.2 Getting Started with Python","8.1.3 First Simple Program","8.2 Using Variables in Python","8.2.2 Standard Data Types"],"hr":6.0},{"s":"S 28","m":8,"t":["8.3 Python Operators","8.4 Conditional Statements","8.5 Loops in Python","8.6 Special Data Types","8.7 Python Files I/O","8.8 Creating a Simple Python Chatbot","8.9 Introduction to Tkinter (Python GUI Programming)","8.10 Python in AI and Data Science"],"hr":15.0},{"h":1,"m":9,"n":"Database with SQL"},{"s":"S 29","m":9,"t":["9.1 Introduction","9.1.1 What is a Database","9.1.2 What is Database Management system?","9.1.3 Advantages of a DBMS","9.1.4 Disadvantages of having a database","9.2 What is a Data Model"],"hr":6.0},{"s":"S 30","m":9,"t":["9.2.1 Entity-Relationship Model"],"hr":9.0},{"s":"S 31","m":9,"t":["9.3 SQL (Structured Query Language)"],"hr":1.5},{"s":"S 31","m":9,"t":["9.4 Introduction to SQL Server Management Studio 21","9.4.1 Connect to your SQL Server Instance","9.4.2 Exploring the Object Explorer","9.4.3 Create a New Database","9.4.4 Name the Database","9.4.5 New Database"],"hr":8.0},{"s":"S 31","m":9,"t":["9.5 Create Table using GUI","9.6 GitHub Copilot for SQL Query Suggestions"],"hr":2.5},{"h":1,"m":10,"n":"Programming with C#.net"},{"s":"S 32","m":10,"t":["10.1 Introduction to C#","10.1.1 What is .NET Framework?","10.1.2 Keywords in C#","10.1.3 Predefined C# reference types"],"hr":3.0},{"s":"S 33","m":10,"t":["10.2 Selections, Iterations and Catching Exceptions","10.2.1 Selections","10.2.2 Iterations","10.2.3 Utilizing Operators"],"hr":5.0},{"s":"S 33","m":10,"t":["10.3 Arrays in C#","10.3.1 Initializing an array","10.3.2 Assigning values to an array"],"hr":4.0},{"s":"S 34","m":10,"t":["10.4 Starting Visual Studio 2022 Community Edition","10.5 Understanding Objects and Classes through Console Applications","10.5.1 Defining Classes using C#","10.5.2 Let’s create a new class “Employee”","10.5.3 Sharing and Extending Employee Features","10.5.4 Different Results from the Same Action"],"hr":3.0},{"s":"S 35","m":10,"t":["10.6 C# Windows Application project in VS 2022 Community Edition","10.7 Toolbox","10.8 Properties Window","10.9 Server Explorer","10.10 Solution Explorer","10.11 Breakpoints in C#","10.12 Comments in C#"],"hr":6.0},{"s":"S 36","m":10,"t":["10.13 C#.net Project Practice","10.13.1 Login Button","10.13.2 Creating the Database for the project","10.14 AI Awareness: Copilot and AI Coding Assistants","10.28 Implement Database Connection with C# Application","10.29 Use the Database"],"hr":15.0},{"f":1},{"x":[7,8]},{"x":[6,9,10]},{"a":[2,"Assignment 01 (L3 DIIT - 02)"]},{"a":[4,"Assignment 02 (L3 DIIT - 04)"]},{"a":[11,"Final Project"]}];
+const LOGO='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAB3AQQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDv/wBqP9sz4nfCz49+LPCvh/ULGDR9Oe2FvHNZJIwD2kMrZY9fmkbr6gV5b/w8N+M3/QV0z/wXJWB+3T/ydj4//wCulj/6QW9eYfDj4X+KPi34hfRPCWlHV9UWFrg24njhPlggMd0jKvBYd+/1r9hwGAwH1GnWrU4/Cm20fN1atX2rjFvc9u/4eGfGf/oL6b/4Lo6P+Hhnxn/6C+m/+C6OsD/hhj45/wDQiSf+DOy/+PUf8MMfHL/oRZP/AAZWX/x+nbI/7n4BfE+Zv/8ADwz4zf8AQX03/wAFsdJ/w8N+M/8A0FtN/wDBdHWF/wAMMfHL/oRZP/BlZf8Ax+j/AIYY+OX/AEIsn/gysv8A4/Ry5H/c/Af+0+Zvf8PDfjN/0FtM/wDBclH/AA8N+M3/AEF9M/8ABdHWD/wwt8c/+hFf/wAGdl/8erK8U/sf/F/wV4e1HXda8HPZaVp0D3NzcHULRvKjUEs21ZSTgDOACfQGmoZJJqK5Lv0FfE7u52f/AA8N+M3/AEF9M/8ABdHR/wAPDfjN/wBBfTP/AAXR180qc0ten/ZGA/58x+4w+sVe59K/8PDPjP8A9BfTP/BalJ/w8M+M/wD0FtM/8FsdfNdFH9kYD/nzH7g+sVe59K/8PDPjP/0F9M/8FqUf8PDPjP8A9BfTP/BalfNVFP8AsjAf8+Y/cH1ir3PpX/h4X8Zf+gtpn/gtjo/4eGfGb/oLaZ/4Lo6+aqKP7IwH/PmP3B7er3PpT/h4Z8Z/+gtpn/gtjo/4eHfGf/oLaZ/4LUr5roo/sjAf8+Y/cH1ir3PpX/h4Z8Zv+gtpn/gujo/4eGfGb/oLab/4LY6+aqKP7IwH/PmP3B9Yq9z6V/4eGfGf/oL6Z/4LUpP+Hhnxn/6C2mf+C2Ovmukz7Gj+yMB/z5j9wfWKvc+lf+Hhvxn/AOgtpv8A4LUpf+Hhnxn/AOgvpn/gtSvmqij+yMB/z5j9wfWKvc+lf+Hhvxm/6C2m/wDgtjo/4eG/Gb/oL6Z/4Lo6+aqKP7IwH/PmP3D+sVe59K/8PDPjP/0F9M/8FqUn/Dw34z/9BbTf/BalfNdFH9kYD/nzH7hfWKvc+lf+Hhnxn/6C+mf+C1KP+Hhnxn/6C+mf+C1K+aqKP7IwH/PmP3B9Yq9z6V/4eG/Gb/oL6Z/4Lo6D/wAFDfjNj/kLab/4Lo6+aqD0pf2RgP8AnzH7g+sVe5+w/wCyH8UvEPxg+Cth4k8STwz6pNd3ETvDAI12q+Fwo6cUVyH/AAT1z/wzRpP/AF/3f/o00V+O46lCGKqRikkmz6GnNuCZ8O/t0/8AJ2Pj/wD66WP/AKQW9dp/wTY/5OFuf+wLcf8AocVcX+3T/wAnY+P/APrpY/8ApBb12v8AwTXOf2hrn/sC3H/ocVfpVT/kQ/8Abi/I8eP+9fM/U5QMCnUi/dFRXVwtrbSzNnZGpY468V+Q76H0RLkUgPqa+QB/wU8+FrAEaL4q5/6c7f8A+P07/h518L/+gL4q/wDAO3/+SK9NZXjXr7J/cc/t6X8yPr015R+1aP8AjHD4kf8AYCu//RZrxn/h518Lv+gL4q/8A7f/AOSK4f42f8FA/h38R/hL4u8MabpXiSG/1bTJ7OCS5tYFiV3QqpYiYkDJGcA+wrpw+V42NaDdJ2uuhEq9NxaUj8+U+7TqROlX9B8Par4q1WLTNF0271bUZiRHa2UDTSNjqdqgnjqeMV+3OUacby0SPmUm3ZFGivofw9+wF8ZtdjDz6FZ6IjAFTqOoxA4I4yIy5H4jNXdb/wCCeXxj0i2MkGn6VrB/55WOpIG/OURj9a8t5vgObldZG31ervY+a6K6Dxt8O/E/w31U6b4p0K+0O8BO1LyIqsmOCUflXA45Uke9c/XqQqRqxU4O6MXFxdmtQooqbTtMvdav4bLTrO41C9mO2K2tYjLK59FVQSfyqpSjFXegkr6ENFe/eFP2EfjL4pginbw3FotvKodZNWvI4mx6GMFnU+zKPpWtrX/BPH4yaTb+ZbadpOsP/wA8rLUlDfnKIx+teU83wKfK6q+839hUa0R810V0Pjf4beKfhrqf9n+KNAv9DuckL9shKpLjqUflXA9VLCuer0oVI1YqcHdMxacXZrUKKsaZp82r6lZ2EG0T3U6QR7zhQzHAyeeMkZ4NfTsP/BN74tTRo63HhvawBGdQkzg/9sq5sRjcPhLKtJK/cqFOVT4VsfLVFfVH/Dtv4t/8/Hhv/wAGEn/xml/4dtfFz/n48N/+DCT/AOM1x/2zgP8An6jb6tV/lPlajFfVDf8ABNv4tgH/AEjw3/4MJP8A4zXkMn7O/iuP40x/C4yad/wk7ybAwnb7NnyjLy+zONoP8NbU8ywda/s6idtSJUJx3R5rRX1P/wAO2/i5/wA/Phv/AMD5P/jNL/w7b+Lf/Px4b/8ABhJ/8ZrH+2cv/wCfq+8v6vV7HyvRX1R/w7b+Lf8Az8+G/wDwYSf/ABmg/wDBNv4tj/l48N/+DCT/AOM0v7awH/P1feH1er2PlekJ4r6nb/gm58W0Vibjw3xz/wAhCT/41XyyymMlTyQcZHqPT9etdmHxuHxd/Yz5rGU6U6eskfqx/wAE9Dj9mjSv+v8Au/8A0aaKP+Cen/Js+ldf+P8Au/8A0aaK/GMw/wB7q+rPfpfBH0Ph39un/k7Hx/8A9dLH/wBILeu0/wCCa/8AycLc/wDYGuP/AEZFXF/t0/8AJ2Pj/wD66WP/AKQW9dp/wTX/AOThbn/sDXH/AKMir9Gqf8iFf4F+R5sf96+Z+qC/dFU9Z/5BN7/1wf8A9BNXF+6KGUMMHkV+RJ2aZ9CfgBEymNPmHQd6fvHqPzr95x4X0gD/AJBdl/4Dr/hR/wAIzpH/AEC7L/wHT/Cv0OPFqikvZfj/AMA8Z4C/2j8GS6+o/Ok3KTjIr95z4a0nP/ILs/8AwHT/AAr4t/4Ke6TZWHw58IPbWkFs7auQTDEFJ/cycEivQwPEyxeIjQ9na/n/AMAxqYL2cHK5+d9pB9rvIIBJHF5rqm+ZwiLnglmJAAHue3WvrDSP2U/hjaQxzL+034ZsLt4wJVtngwDjJAb7UCQD6jsOK+d/hRJ4Mi8c2LeP4ryfwuFkNymnEiYttOzGCON2O4719CjUv2Qcf8gjxj/32/8A8cr0c2rVYzjCm5LTpFP8zKhFWvKxqH9mT4c/9HV6H/3+i/8Akyl/4Zm+HP8A0dXof/f2H/5Lr51+Nb/DyfxZFJ8NItQg8Pm3UPDqO4yrMCdxySeCMdD61Q+Etz4MtPG9o/j60vbzwyVdbiPT2KzK2DtK8jocZ5rjjgsRKj7b272vbljc0dRc3Ly/ifSF9+yv8ML+MJc/tReHrpVO5VmaBgOOozdn86+WvGXh+38K+K9U0i01ay122tJmSLUdPkV4LheoZWBI5yM4J5zzX01/af7IJ/5hHjH/AL7f/wCOV4j8bZvhnN4htH+GEGq2+kmHFxHqv3vMzwVJJPI6/TiunK6ldVeSpztf3opJfcZ1lFxurX9TiNE0r+3dZs9P+12tgbiUR/ab2ZYYYwerO7EAADJPPavqjTP2T/hdZrFMv7TfhizudmG+zGAYPcbhdjI+uK8h+BUvwggOqS/FOPWbknatlBpSkAD+JmYMpz045/OvWv7T/ZA/6BHjH/vt/wD45SzPFVnV9nS5427RTv8AeOlTjy3lb7zVH7M3w4H/ADdZoX/f2H/5MpP+GZvhwB/ydXoX/f6L/wCTK8J+Nms/Cu4vILX4Y+HtRtLRV3Tahq11I0rN/dSPfgAdyck9sd+O8CanoGleI7aTxRoj67orMFuYIbl4JlXuyMpHI64YHPtnIxhgMVUpe19tJdbcsb/kU6sVLlt+J9Q3X7LHwwv4vLuf2pPD9wgbO2ZoGH63dfP3xo+GekfDDxPHY6D430bx1pU0XmR6hpUyMVPdZER32kdvm57Yr3Ear+yCQCdH8ZAkZwXfI+v7z+prmviVdfs0XXgvUk8GWXiiz8TbN1lLelmh35HDAueCM9vSssFiq9KslNza2s4pL8AqQjKLta54BpFvFeavYW81ytlFLPHG902MQgsAXPIHy5J5I6dRX1xD+zR8OnjVm/ao0NGIBK+dDwcf9fnavkTSDZ/2pZf2gHfT/OT7SI8bjFu+cLz1xnuK+potS/ZDESh9J8YlgADh3xnHP/LSvQzh1E4cjkvSKf5kUOuxr/8ADMvw4/6Or0L/AL/Rf/JlA/Zk+HHX/hqvQ/8Av9D/APJleX/GW8/Z/m8HFfhvp/iG38SG4T59TdjF5XO/q5Gc7e1eEKB3rhw2Dr4iHP7Zx8nGJpOqoO3Lf5n2Qf2Zvhzj/k6vQ/8Av7D/APJdeIyfDjQE+P0PhUfE+ybQzJtPjXepgUeSXznzdv3hs/1nU/gfJSFFKFGK9XD5fVpKSde91bZafcjCVVSt7p9jn9mX4cY5/ar0L/v9D/8AJlJ/wzL8OAeP2q9C/wC/sP8A8mV8csoHOK9S+A9z8J7e81g/FW01a6tykX2D+yiQVb5vM3YYH+5jk9/WvPr5diMPTdT27du0YmsKsZu3L+J7p/wzL8ORz/w1Xof/AH+h/wDkylP7Mvw5/wCjq9D/AO/sP/yZWV/aX7IHfSPGPPq74/8ARlfPHxTfwfP471N/AcN5D4U/d/Y01Akzf6td+7JPV956ntXDhaGIxU+RVJR9YRNZzjBXsvvPppv2Z/hyq5H7VWhtjkDzYv8A5Mr47I2ErneBkBv7w9f0/wAKAoFB6V9TgsFVw3M6lXmT8kvyOGpUU9ErH6tf8E9P+TZ9K/6/7v8A9Gmik/4J5/8AJs+lf9f93/6MNFfj+Yf73V9We5S+CPofDv7dP/J2Pj//AK6WP/pBb12n/BNf/k4W5/7A1x/6Miri/wBun/k7Hx//ANdLH/0gt67T/gmv/wAnC3P/AGBrj/0ZFX6NU/5EK/wL8jzY/wC8/M/VBfuimSyLFGzuQEUZJPYU4fdqprP/ACCb3/rg/wDI1+RRV2ke/sjzoftRfCLH/JR/DX/gyi/+Ko/4ah+EX/RRvDX/AIM4v/iq/FJBlE+gp+Pev0uHCdCUU3Uf4HjvHyTtyn7U/wDDUPwkP/NR/DX/AIM4f/iq+R/+Cinxc8F/ETwD4WtPDHijSdeuYNUMssWn3aTMieVINxAPAyQK+Dse9BXPeu/B8NUsHXjXU22vQxqY2VSLi0afhLWoPDfifS9VutLtNatrO5SeTTb+NXguQDkpIpBBU+4r60039o/wbrFmlzYfsg+Hb+2Y4E9taxSISOuGGn4yPrXxwBgV6H8Jvj/47+Cc1w3hPXJLK3ueZrOZBNA5/vFGBAPA5UA+pIr2Mxy+OLSmoc0l5tfkc1Kq4O2yPo//AIX14b/6M10X/wAAU/8AlfVLVvjR4Y1ewms5v2O7CCOUYZ7JGtpQP9mSOxVlPuCK47/h4T8ZT/zF9N/8FkVemeAfjl+1X8ULFrzwmuga7AgBk+yXGmGSLPQOnmhkJweGAPHSvlqmAeG9+pSjFedSS/Q7I1FPRN/cfMPjXwXc6xqn2nwz8MvE/hm1YktZXMk1+q+gRvs8bAD/AGix964C8tZ7G4kt7mCS3njO14pV2sp9CMZ/MV+hP/CQftsY/wCRc0/P103/AOPV8vftM+AvivYa5F4v+J/hy20a81Rxbi5tHtgs7qM5ZYXb5sDqcZAA7Cvdy7MeeaoycLdLT5n+KOerSsubX7jpfgZ8TNJ8F+AoLC//AGcbH4kTmZ5hrt7arIzgnhATZycLjoGPfpXeXPx+8NRwSuf2OdDgVVJMj2Ue1Rzyf+Jf269aqfs9eKf2nLn4YWEPw30my1DwtbO8EMshsgwZT8ynzZA3BPcd67/VtQ/bQ1TS7uzuvDVi1tcQvFKEfTQdjKQ2CJvQ14GJhh3iZOahv/z8a/A6YOXJpf7j4H1K6jvdRu7mG2js4p5nlS2iACRKzZCL0GADjAA7VXYVLeWc2n3lxa3CGO4gkaKRDglXUkEE9OCCOD9KiNfoULcqS2seU93c+mvg18ZdF0LwBp+n3f7NWjfEKe2LRnXjYxl58Ho5+xyZYdCS5PrXX6j8cfDt7YXNun7Hek2jyxNGJ4rJA8ZIwGU/2f1Gex7VR/Zym/ac0X4X2Ufw30G2n8KyzSzQS3BsgzszZY/vZFbr6gfjXpd74o/bSs7Oe4ufD2nRwRIXdy2m4VQMk/67sBX57iIYf6zJ2he//Pxp/dY9aHNydfuPgewuUtPEdtcNpouUiu1k/s6TnzAHB8ojb0IG3lT1PFfYEHx58OiFQ37G+jSEKPnNinPHXP8AZ/evkayuNUk8Y29xbBX1t9QWSIfLtM/mjHfHL47gfhX3lb69+2r5Efl+HNP2bRt+bTemOP8AltXs5uqclT9oo/Obj+W5hQv71r/ccUfj54a/6M00X/wBT/5X0f8AC/PDf/Rmmi/+AKf/ACvrR+I3xr/az+E/h8674r0/TtK0oSrD9oMVjNh2yVG2ORm5wecV5cP+ChXxn2/8hfTP/BZFXjUcueIjzUqUWvKpL/I2lUUNJP8AA6Pxx8bNA1bwjq9nD+yfpHhuWe1kjXV47JA1oSpAlB+wr93OfvDp1r5KHAFe/wDif9ub4seMPD+o6LqWp6fJY38D286pp8akowwwB+h4rwHGK+ryvCSwsJRlBRu/5nL8zhrzU2rO4jdK9f8A2c/HOn+Cb/XXv/hDZ/FpbiOELBeQCX7CVL5IzBLjfkdhwo69vIG6V73+yXf/ABlsdU8SH4Qafb6hcvFb/wBoic2w2qDJ5ePOdRz8+cZ6c9RnbMlF4WSnb5vlX3k0b86seqn4+eHD0/Y00UY/6cU/+V9fMXxj1638TfEbVtStfBkPw+hm8rb4dt0CJa7Y0BwBHH97G4/IPvd+tfbJ1/8AbZH/ADLmn/i2mf8Ax6vjX4/XHja5+LOuS/ES2js/GDeT9thhMZVcQoI8eUxXJTYeCe/FfPZPGjHEPkUb26TcvwZ14i/Lr+Vjz6g9KKK+1PNP1Z/4J5/8mz6V/wBf95/6NNFJ/wAE9P8Ak2fSuv8Ax/3f/o00V+FZh/vdX/Ez6Sl8EfQ+Hf26f+TsfH//AF0sf/SC3rtP+Ca//Jwtz/2Brj/0ZFXF/t0/8nY+P/8ArpY/+kFvXaf8E1/+Thbn/sDXH/oyKv0ap/yIl/gX5Hmx/wB6+Z+qC/dFV7+A3VlcQqcGRGQE+4xVhfuilr8iTs7n0J+aSf8ABLrxwqgf8JdoHAx9yf8A+Jpx/wCCXnjjP/I3aB/3xP8A/E1+lPAoz719EuIcxSsp/gji+p0ex+a3/Drvxxj/AJG7Qf8Avib/AOJqvqH/AATH8bafY3N03i3QmEMbSEBJskAZIHy+1fplmsvxOf8AindU/wCvWX/0E1pDiLMZSSc/wRLwdG2x+LnwK+D5+N3iK60hPEemeGpIbU3Kz6oxWOQbgCoOevOfwr3If8E+bn/oqvg//v8AH/GvlPw3/Zn9r6YNaF0dJ85Bd/Y2VZhFn5ihZWGceqn6V9Up8Of2PCo3fFbxgjHqDZScf+SH8jX2+Z18VQnGUJy5WukeY8ulCEk01t5nhPxp+EV58F/FqaJc6pYa5FJCs8V/pr74ZASQR16ggZHuPWsf4aSa+PGul2/hnWbrQNWvJltY721u2tmTdwcupBAx157V9H/8K4/Y8z/yVjxh/wCAMv8A8gUrfDj9jsj/AJKx4v8A/AKX/wCQKlZvCdH2dWnOT78v6FewaleLSXqd8P2d/iv/ANHNqP8AuYrv/wCO14l+1B8N/F/gPQtGbxN8Wl+IUdxcMIrNdTmuvIIUkuRI5Az0yB3rrf8AhW37HY6fFjxh/wCAUv8A8r6+dfidaeDbDxpfW3gK61K/8NRYW3vNVIM05/ifAjj2jnGCueCe4xx5VCdXEKWqS7wUfxLrNRh/wbnrP7MnhTxn8QtN1TS/Dvxfl+H0Ng4l/s+TVJ7aOUN1dVRwOo54z0r3E/s6/Fdh/wAnNp/4UV3/APHa+GdD/swa1ZHWVun0rzQLlbKRUm8s/eKFlYZHbKnp+NfUkHw6/Y/khjeT4p+MYmZQTG1lISpxnBxYEZHsavNqEqNbnW0u0FL8RUJKUbP8zyH46fAfXPg5qqSXmr2HiexuyX/tbTZ/NQyE5YSckhiSTluvPOc1w3gzwbqvj7xFZ6LpEKyXVy4UvK4SKJc8s7nhVA7k/TJIz9Nf8K4/Y7/6Kx4wH/bhL/8AIFH/AArj9jv/AKKx4w/8AJf/AJArppZ1yUFCUJuXflf5EvD3ldNW9TsND/Zd+JOgaVbafpv7RlnpdlAgWKztNcuYoYh12qokAAHsPwrB+Kvwp+JfgHwBrGt3/wC0TJrNpbwkNp9vr11I9yCcFApkIOcngj1rOPw3/Y7/AOiseL//AACl/wDkCvCvjTpvw00nxNFZ/DHVdZ13R0iBm1DVwFLyeiJ5MTAAdSw+leXgqc8ViFe/d3ppfiaVGoRuvzOK0K3mvdd0+KG5+xXEtzGqXRYgxMXAD7hjGDg5BHtX3Jb/ALO/xWeFWX9plEBUEKfEN1kcf9dK+GdJis5dWso9Qme309p0W4lTJaOPcA7AYPIGccHp0r6oj+HP7H+wF/it4vD4+YLZS4B79NPr2M8bTppX+UeYyw1mn/mUP2ivhH478F/Dw6j4h+NI8daf9rjj/soavPc5Y7sPtdyOMHt3r5dWvd/jR4Q/Z70Twabj4a+O/EHiHxIbhFFnqVs6ReVg7mybWPkYXA3d+leEL0ruyZ/7O99+seX8DLEL3haKKK984xD0r2/9lz4f+KfHmo+IY/DPxIHw7kto4DPKdQltPtQYuFGUYbtuD1zjd78+IN0r1L4DeHvhJr95rC/FbxTq3hm3iSI2D6VA0pmYl/MDAQS4wAmMgdT17eXmd1hZP9Ob8Dej8aPqE/s7fFj/AKObQ+3/AAkV3/8AHK+SPjl4d1bwn8Uda0vXPE//AAmWqQeSZtaFw8/2jdEhHzsSTtBC8k/d7dvef+Fcfsdn/mrHjD8bGX/5Ar52+KmmeD9H8d6naeAdWvNc8Jx+X9jvr9Cs0mY137gY4+jlxyg6Drnn5zJpN4h77dYKP4nZiV7v/BucpRRRX255h+rP/BPP/k2fSv8Ar/u//RpopP8Agnn/AMmz6V/1/wB3/wCjTRX4VmH+91f8TPpKXwRPh39uk/8AGWPj/wD66WP/AKQW9ZP7K/xw079n/wCJ0vibU9PutTt3sZLQQWZUPuZkOfmIGMIfzrf/AG4tLu7n9qzx7JFbPJGz2WGA4/48Lf8AqK8L/sS/x/x6SflX6FhcfltTLoYbEVor3Umrq+w/7HzKdT21LDyaeqdnY/RP/h6P4Px/yJuu/wDf2H/4qnf8PRvB/wD0J2uf9/Yf/iq/OoaLff8APpJS/wBiX+P+PST8q836lw9/z+X/AIF/wTp/s3Ov+geX/gLP0U/4ejeD/wDoTtc/7+w//FUf8PR/B3/Qna7/AN/Yf/iq/Or+xL//AJ9JPyo/sS/72sh/Cj6lw9/z+j/4F/wR/wBm51/0DS/8BZ+iv/D0jwh/0J2uf9/Yf/iqpav/AMFO/COoaZd2q+D9cVpoXjBMkOBkEc/N71+e39jX/wDz6Sj8KP7Fvz/y6SflTWD4fi01Wj/4F/wR/wBnZ01/u8v/AAFlCFCkaqeoGK3/AAf4nt/C2qC5u9B0vxFbHhrLVEkKH3DRsjA/RsexxVAaLfj/AJdJPyoOi32P+PST8q+mnmuV1Ickq8beqOFZHmyd1hp/+As+htB+PfwLcImtfAKCDCgNLYa5NJuPfCMFwPYsau6z8ev2fYIx/ZPwDa7kPUXmsyQAfTbvJ/Kvmz+xL/8A59ZPypP7Fv8A/n1k/KvF/wCEXmusT/5O/wDM6f7Ize3+7S/8Bf8Akb3j/wAa6d4w1APpPhPSfCVghO2203zXZsnjfJIzEke2B7Vy2MVc/sS//wCfST8qP7Fvh/y6SflXtUs1yylFQhXjZea/zOaWRZtJ3eGn/wCAspkZFXtC1ddC1OK6bT7LVIkPzWl/GWhkHodpBH1VhTf7Fvz/AMusn5Uf2Lf97SQ/hVSzfLJxcXXj96EsizVarDT/APAWe+eGfjz8GhFDH4h+Adg8gH72603WbhQx9Vifp+Ln61sax8ef2eYYAdL+Ar3U3dbvWJIFA9ipc/pXzT/Yt/8A8+snHtTv7Fvyf+PST8q8N/2K5X+s/wDk7/zOn+yc4tb6tL/wF/5HR/ELxzpXjC8H9i+DdI8IWCsSsGntLJKw7B5JHOcf7IX3FciBirf9iX//AD6SflS/2Lf/APPpJ+VezSzTK6MVGFeNv8S/zOaWRZtJ3eGn/wCAsj0ya2tdVsp72BrmzjmR5oFODJGGG5QcjqMjqOtfU0Pxx/ZmSJA/wRv2cAAkXhGTjk/66vlw6Lfnn7JJ+VH9i33/AD6yflXJi8ZlWM5efEpW7St+TNaeTZtT2w0v/AWe1/Gf4mfBbxZ4MNj4E+Gt34V137Qji/muDIvljO5f9Y3XK9u3WvCF6Vc/sS//AOfST8qP7Ev/APn0k/KtsNmGV4SHJDERa85X/UieR5tUd3hpf+AsqUVb/sXUMf8AHrJ+VA0S/P8Ay6SflXX/AG1l3/P+P3oz/sDNf+gaf/gLKbDIr1D4D+NPhx4MvNYf4ieDJ/GMNwkS2aW83l+QV3FyTvX72V9fu+9ed/2LfH/l0k/Kj+xL/wD585Pyrmr5nlmIpunLERS/xWNIZFm0HdYaX/gLPqY/HL9mQD/kiF/+N6f/AI9Xzx8Utb8M+I/HWp6h4O0STw74dm8s22myvvaLEah8nc3VgzdT94fhgf2Jf/8APpJ+VA0W/H/LrJ+VcWFxGUYSftIYlP1nf9TSeTZvUVnhpf8AgLKfPtQScVc/sW/6fZJPyoOi3/8Az6SfgK9b+2su/wCf8fvRz/2Bmv8A0DT/APAWfqZ/wT1P/GNGk/8AX/d/+jTRR/wT/jks/wBm3So5gYnF9d5U/wDXU0V+P42rTqYmpOMk02zpVKvSXJKLTXkz5V/bAJP7SfjbP/PS1/8ASOCvHM4r2L9sHP8Aw0n42z/z0tf/AEjgrynRLW1vdZsbe+uPsdlLOiT3GM+UhYbm/AEmvxbGtvFTXmf2lw9ywyXDSa2gvyPVr74c6J4V+Efg3xZd6Zda7aa5NMupX9vdFP7PCttWONem8/McvuGUI/iGIdE+Fth4k8B+I9W0exutTvrrXE0jw7FEzMzgHzHaRcDpCASx4HJIAFbfgfxpovgDQviLo9zr1rrfgvVbOZNL02NpGlnuCf3T7GQNAQoIZiFGQuC2ARteBPil4O0SD4ZeH7rVBFo2jJPq2qzm3kAkvTl4YvlGW2MFPQg7Vwc8V60Y0Hy8zS08t9v+CfEVq+Zx53ShJtSunaVnH4rW6NfCeEW3gnXLvVr/AEyPT3+2WEhiukd1RIHDbdrOTtGW4HzckgDOa1rX4P8AjO91DVbC38P3U17paJJewKV3wBl3KCM/eIIIUZPtXrngvxl4Mv8AQbH+2vEMdne3vi5tV1dGgdTcxjJjX5VI8veQ2GxjJ6ECrmu6pFJ8OvE+sTaokcPjbxKub+6Yow0+3O/fGhwzgHEe0DJGMgc4xjhKLV+f8f68j0Kuf5hCfI6Fm7JXi9Xdbd9Lv7jyzw18Mr7SPG9/pfivw5qEsemWklzfWttNHG8SbMrLvLBdoJHIb1HJ4rH0j4R+Mdcj0t7DQLm6TU43ltGj2kSImN78kYUEgZbAyQOa9f8AEXxj8PeK9F+JOrJeRaXq+rR2+kaZayxO0y2Kn95kjj5xk+3GT0zpWHxq8M6Z4p023stYiGk+GPDrW+mN5Eyw3eoOm12KhSwB3E/dznPWmqGGdo8/4+f+RDzXN6blUVDWyvo7aK/5u3yfY8C0n4eeJNbt2ntNJlaMTm1XzGWIyz4J8mNWIMkmB9xAW9uaxb/TrzSb6SyvbSezvYmCvazxFJFPXDKeRkEdh2r6m8G2utR+BfDMmmXuj654o8PQ3d9FoOp3X2a7gMmSrvblWMjAHzAxeP7/AFI5r5y8K3NnrHjqyvPEF6tpYz3ouL26K52gvudgqjJOc4AHeuWvh40uSzd39x6+W5viMa8RKcVaC2Sd762/BdvQ7P42eBdB+Htj4Vs7CKQazf6dHfX/AJkrEQlgNqqp6Z5656VnQfDe91LwPorWPhfVbjXdSu5Ghu43Rop4FXkCPO4bT1YqB/tHpXQ/G7WvD/xH+IviDxEviq0bTEiWPTrWK3n+0SqqDamDFtUbi3JPfoa2br4keH9E+InwvOnapFNoPh6ziWZ443/ds3zTDJHOT2GffFbuFJ1JOTVtEv8AM86nicdHCUYwhJ1NZSun2vb77Kx47deCtfs7fTpptIu1TUZHitAIyWmZThgqj5sg+3Y4zg1fk+FvimB4BLpXlRzWzXazvcRLAsSnDO8u7Ym08EMwweK9R+H/AMStDbxL4qP2630xGtbw6HLrCyeSs88m6RpDH8yZXjg5wOOc1W8F/FKTRvFC3t5rWk6lpUMS6VPooheK0NiQS/kBwG+U85b5mPZuMyqGH3c9/M6J5rmy5oqgrxV9nrfZL06ni+p6ZdaNfy2d5GIrmIgMoYMOgIORkc5ByD3HNdh8KfhhJ8Rr/UJbm7/s3Q9Ktzd396VBKIOgXPG49Bnp1p3irwxoVx4ZvPFWm62zNLqslrDpk0bbxD1R95OT8uOCOOhOeK6T4N+PNJ0/wH428F6peJpEmvwr9m1GYM0SyAY2PtBKg+tc1GnGNflqPT1+49bGY2tWy11cLF890n7rutVzNLy+Zx/2vwtqj6jY2uhXFuzRldNmW5eW4llzhRMPuNuz0VUx71V174Z+KPC8cLanotzbCaf7NGAA5eXGdgCk84PTHWtHwrpOg+HvHmhjV9ftriygvEluriwEjxRonzD5toLEkAYVSPU16d4L+L2meIviz4p1nxBqa20M8M40YX7Sm1gkI2qx28oSuPmGCM8c1rCEKv8AFkk79Dhr4nFYJt4SDnFRu+ZSbb2svzPHb34deJNPm0yGbSZTJqYJtFiZZDLt+8PlJAK85DYI5z0NaOmfBzxfrGt6ZpVvpJN1qW42rGaPy5FU/NIGBIKD+8OPTJr0bwt8Q9PMHiqHVvE1la3kOj/2fo81pazG2t0Z/wB6kO9TIxK9SwyfUjmupT4g+CdJ8bC8svEVv/Z+h+GPsGkIIJTiZ1w3zbfvA5IwT168Gt44bDvVz/FHm1c6zVN01h9bfyv5fp+J5Re/DJdC8OeIRdaPqOp30GpR6dZapbSolv5mcFDGTuYk5HAPboeuDqfwm8X6Na6rc3ug3NvbaWqPeysVKQ7wNoJB6kEZAyRkZ6ivUNO8WeDoNF+GWmXXiL/RLO9fVtX2RSllnLFsOAvOCBjBYnJ6AZNzVPidZfEHwt4sgt74r4o8S6wkcVjb2Ukjx2KHO0AKARnMhPU85yc1bw+Hmlaf4mMM1zWhd+yum9W4vTW3y2bPHz8LvFn9m/bhoV08QjE7RoA06RHOJGiB3qhwfmK496yfC+kPrfijStMEXmNd3cdvsbIHzsFOcYPGexH4ivov4yXWpad4Q8Q65o11oOu2Ospa6XqeqadfGWSJYkGxPIAHlEkZOXc/SvKP2fNV0Dw58TtM1vxLqS6dp+nB50YxtJ5su0qqbVBOOSc+wrmq4eFOvCCbt1uexgc2xOMy+vinFXWkVFO97HQfEvwH4a8A+NNYs10O+vPDenlbV9SF0yt9qaMttBxhsMuCAOBgkjjPn0fw08TTjTjFos7jUoGu7RAVLSQjrJjIIT/aOAe2ab4t8Z6p4v1S7Opai0sE1/LdFnJZVZyAWAHbAHAH0619A+IfiZ4Gt08Wf2TrFs8tp4ag0PRS8cuwRMD58agD5jnncePu9ACTqo0MRKT5rJHG8RmWV0qMfZupOS1dm+33O718jw5/hD4ih8E2Piaa08u21G8Sz0+DIMt05yMqOoGQAPXOcYwTmat8PfEeiHVPtulTW66WyJeuSrLAz42qzAkZORxkkV7TbeL/AAX/AMJZ8IrGbXrd/DXh+zFzd7YZF8u7wZC5O3qziPjJwVOQMjNfxh488I+IvBWl6e2rxmbWfFEuqa8VSXft8wrvUEfKnlnIHXheCdxFPDYdp2nt5mUM5zVTUZULp3+y9Fd2/BfijyPX/hl4o8L2KXmqaNPZ2zSxQBnKn95Im9EwGJ3FQTjAOCM9RlT8M/E6PpqvpEyHUGlSFWdAQYhmUSc/uin8W/G3BzjBx7Jo3xn0bxF+0He6trOqPF4cgEo0ZbgyGzSdE2W80kf0LEkjKlh0rmdN+JOpeGvF+nanYa5ot0NAZxa6TaNJFaXAlY+eiyz/ADFnGWMjkjO3Bb5RWfsMNvz9bb/idCzXN/gdBX5ebZ212Xqup5TrOg33h+eKK+jjjaWMTRmKZJVdCSAwZCQRwentVDPGa9J+J1n4I1aXX9d8N60bdP7U8mx0E2rgGAoGaRGPCpvLgLjgY6EgV5r96vNrRdOdk9PU+xy7EfXMOqk4tS6pq2vzP0R/YqJHwG03n/l8uf8A0YaKP2K8n4Dabx/y93P/AKHRX6Nhf4EPRH8s5x/yMa/+J/mcH8ff2PPHHxP+MHiPxPpF9oMOn37wNGl5dTJMNlvHGdwWFgMshI+Y8Yrz7/hgH4lE4/tLwzx/0+z/APyPRRWFXLMNOo5SjqzqwnF2b4ShChRq2jFJLRbIT/hgD4k/9BHwv/4G3H/yPS/8MBfEnH/IS8Mf+Btx/wDI9FFQ8own8v4nX/rrna/5e/ggH7APxKGf+Jl4YP8A2+3H/wAj1u63+xv8ZfEGg6Tot/rnhOXTdIDiygjdohCGOWwUtQTk8nJOTyeeaKKP7Lw0FyxW/mYVOL82qyjOc03HVPlWn4GH/wAMAfEo/wDMS8Mf+Btx/wDI9OH7AXxMRgy6n4ZBB4IvrgYP/fiiihZRhL/D+Jo+Ns7entV9yOjn/ZJ+NtxcSXL+IfCovZIfs0l6jFblk2bCDMLTzM7RgtuyRwTXMD9gL4k9P7S8Mf8Agbcf/I9FFaTyrDTtzJv5mFDi3NcPf2U1G/aKF/4YA+JP/QS8Mf8Agbcf/I9L/wAMA/Er/oJeGP8AwNuP/keiis1lGE/l/E6v9ds7/wCfv4IP+GAPiUf+Yj4Y/wDA2f8A+R6X/h3/APEo/wDMR8Mf+Btx/wDGKKKP7Iwn8v4kvjfO/wDn6v8AwFDpv2DPijcxxRy6z4dlSFdsayahcMEHXCjyOB9KYP2APiUf+Yl4Y/8AA64/+R6KKf8AZGEf2fxBca51Fe7VS/7dQD9gH4lf9BLwx/4G3H/yPR/wwD8SiP8AkJeGP/A24/8Akeiip/sjCfy/iP8A13zv/n6vuQn/AAwB8Sv+gj4Y/wDA2f8A+R6D+wF8SR/zEfDH/gbP/wDI9FFP+x8J/L+If67Z3/z9X3IX/hgH4lFf+Ql4Yx/1+3H/AMYq3pH7DHxY8P6lb6jp2teG7W8tzuimjvZ8qeQc5t8EckEHryDRRTWU4SL0j+JM+NM5qRcZ1E0/7qLmo/sY/F/UbGSxm1jwlHaSyieWG0ZrdZHHRm8u1XdjPGc4ycVkH9gD4ljP/Ey8Mf8AgbP/API9FFE8rw0n7yv8zOjxhm2Hjy0ppJ9ooT/hgL4lf9BLwx/4G3H/AMj0h/YC+JX/AEEvDH/gbcf/ACPRRS/sjCfy/ib/AOu2d/8AP38EP/4YA+JX/QT8Mf8AgbP/API9B/4J/wDxKP8AzEvDH/gbP/8AI9FFL+yMJ/L+JP8Arvnf/P1f+AoT/hgD4lf9BLwx/wCBtx/8j0p/YB+JX/QS8Mf+Btx/8j0UUf2RhP5fxD/XbO/+fq+5DT+wD8Sh/wAxLwx/4Gz/APyPSn9gP4k4P/Ex8Mf+Btx/8j0UUf2PhP5fxKXG2dv/AJe/gj62/Zy+EmsfCz4X2nh/WrizmvoriaVmsZHePDNkYLKpz68fnRRRXr06EIwSSPh8RjK1etKrUd3J3Z//2Q==';
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],$=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const wd=d=>(d.getDay()+6)%7;
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fs=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+
+const T=n=>String(n).padStart(2,'0');
+let DB={},SY={},cur='',sc='';
+try{['diitBatches','diitSyl','diitCur'].forEach(k=>{if(localStorage.getItem(k+'3')===null){const v=localStorage.getItem(k+'2')??localStorage.getItem(k);if(v!==null)localStorage.setItem(k+'3',v)}})}catch(e){}
+try{DB=JSON.parse(localStorage.getItem('diitBatches3')||'{}');SY=JSON.parse(localStorage.getItem('diitSyl3')||'{}');cur=localStorage.getItem('diitCur3')||''}catch(e){}
+if(!Object.keys(SY).length)SY={'DIIT Syllabus':{items:SYL0}};
+const DM=()=>({title:'Diploma In Information Technology',sub:'Lesson Plan',unit:'Module',logo:LOGO,intake:'25/26 Intake 1',hpd:'6',ph:'3',ld:[0,2],pdy:[4],coord:'Mr. Kolitha',mk2:'Mr. Chathura',lm:{1:'Mr. Kolitha',2:'Mr. Kolitha',3:'Mr. Kolitha',4:'Mr. Kolitha',5:'Mr. Madushan',6:'Mr. Madushan',7:'Mr. Madushan',8:'Mr. Madushan',9:'Mr. Madushan',10:'Mr. Madushan'}});
+Object.values(SY).forEach(y=>{if(!y.meta)y.meta=DM()});
+{const y=SY['DIIT Syllabus'];if(y&&!y.plan){const A=y.items.filter(i=>i.s),B=SYL0.filter(i=>i.s);if(A.length===B.length&&A.every(i=>!i.hr||i.hr===3))A.forEach((i,k)=>i.hr=B[k].hr);y.plan=1}}
+const BM=()=>({title:'Course title',sub:'Lesson Plan',unit:'Module',logo:'',intake:'',hpd:'6',ph:'3',ld:[0,2],pdy:[4],coord:'',mk2:'',lm:{}});
+const STARTER='* Orientation Program | 3\n# Module 1: First module\n@ S 01 | 3\n1.1 First topic\n1.2 Second topic\n@ S 02 | 3\n1.3 Third topic\n! Exam 1\n# Module 2: Second module\n@ S 03 | 3\n2.1 First topic\n2.2 Second topic\n! Exam 2\n$ Releasing Final Project\n% 1 | Assignment 01';
+let EDIT=false;
+const own=s=>{if(!s.items)s.items=JSON.parse(JSON.stringify((SY[s.syl]||SY[DS()]).items));return s.items};
+const renorm=it=>{let m=0;it.forEach(i=>{if(i.h)m=i.m;else if(i.s)i.m=m})};
+const examNums=it=>[...new Set(it.filter(i=>i.x).flatMap(i=>i.x))].sort((a,b)=>a-b);
+const xlabel=(it,k)=>((it.find(q=>q.x&&q.nm&&q.nm[k])||{}).nm||{})[k]||'Exam '+String(k).padStart(2,'0');
+function exO(s){if(Array.isArray(s.ex)){const o={};s.ex.forEach((v,i)=>{if(v)o[i+1]=v});s.ex=o}return s.ex=s.ex||{}}
+const DS=()=>Object.keys(SY)[0],mods=it=>it.filter(i=>i.h),items=s=>s.items||(SY[s.syl]||SY[DS()]).items,MT=s=>(SY[s.syl]||SY[DS()]).meta;
+function lmF(s){s.lm=s.lm||{};mods(items(s)).forEach(i=>{if(!(i.m in s.lm))s.lm[i.m]=s.lec1!==undefined?(i.m<=4?s.lec1:s.lec2):''});return s.lm}
+function def(name,start,syl){const m=SY[syl].meta,prev=Object.values(DB).find(b=>b.syl===syl),lm={...(m.lm||{}),...(prev?lmF(prev):{})};
+ return{name,start,syl,lm,intake:prev?prev.intake:(m.intake||''),code:'',coord:prev?prev.coord:(m.coord||''),mk2:prev?prev.mk2:(m.mk2||''),hpd:m.hpd||'6',ph:m.ph||'3',ld:[...(m.ld||[0,2])],pdy:[...(m.pdy||[4])],hol:'',ex:{}}}
+let SNAP=null,LAST=null,UN=[],RE=[];
+const persist=()=>{try{localStorage.setItem('diitBatches3',JSON.stringify(DB));localStorage.setItem('diitSyl3',JSON.stringify(SY));localStorage.setItem('diitCur3',cur)}catch(e){}};
+const save=()=>{const n=JSON.stringify([DB,SY]);if(SNAP&&n!==SNAP){const a=document.activeElement,t=a&&a.matches('input:not([type=checkbox]),textarea')?a:null;if(!t||t!==LAST){UN.push(SNAP);if(UN.length>40)UN.shift()}LAST=t;RE=[]}SNAP=n;persist()};
+function nextMon(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return iso(d)}
+function nth(n,days,start,hol){let d=new Date(start),c=0;for(let i=0;i<4000;i++){if(days.includes(wd(d))&&!hol.has(iso(d))&&++c===n)return d;d.setDate(d.getDate()+1)}return null}
+/* syllabus text <-> items */
+const toText=(it,u)=>it.map(i=>i.o?`* ${i.n||'Orientation Program'} | ${i.hr||3}`:i.h?`# ${u||'Module'} ${i.m}: ${i.n}`:i.s?`@ ${i.s} | ${i.hr||3}\n${i.t.join('\n')}`:i.x?`! Exam ${i.x.join(', ')}`+(i.nm&&Object.keys(i.nm).length?' | '+Object.entries(i.nm).map(([k,v])=>k+'='+v).join('; '):''):i.f?'$ '+(i.n||'Releasing Final Project'):i.a?`% ${i.a[0]} | ${i.a[1]}`:'').join('\n');
+function parse(x){const out=[];let m=0,cur=null,unit='';for(let l of x.split('\n')){l=l.trim();if(!l)continue;const c=l[0],r=l.slice(1).trim();
+ if(c=='*'){const[p,q]=r.split('|'),o={o:1,hr:+q||3};if(p.trim()&&p.trim()!=='Orientation Program')o.n=p.trim();out.push(o);cur=null}
+ else if(c=='#'){const g=r.match(/^([A-Za-z]+)\s*(\d+)\s*:?\s*(.*)$/);if(!g)return{err:'Line should look like "# Module 3: Name" → '+l};unit=unit||g[1];m=+g[2];out.push({h:1,m,n:g[3]});cur=null}
+ else if(c=='@'){const[p,q]=r.split('|');cur={s:p.trim(),m,t:[],hr:+q||3};out.push(cur)}
+ else if(c=='!'){const[p,...q]=r.split('|'),o={x:(p.match(/\d+/g)||[]).map(Number)};q.join('|').split(';').forEach(z=>{const g=z.match(/^\s*(\d+)\s*=\s*(.*\S)/);if(g)(o.nm=o.nm||{})[g[1]]=g[2]});out.push(o);cur=null}
+ else if(c=='$'){out.push(r&&r!=='Releasing Final Project'?{f:1,n:r}:{f:1});cur=null}
+ else if(c=='%'){const[p,q]=r.split('|');out.push({a:[+p,(q||'').trim()]});cur=null}
+ else{if(!cur)return{err:'Topic line needs an "@ S 01" session line above it → '+l};cur.t.push(l)}}
+ const bad=out.find(i=>i.s&&!i.t.length);if(bad)return{err:'Session "'+bad.s+'" has no topics.'};return{items:out,unit}}
+/* views */
+function show(v){document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='b')listB();if(v==='s')loadS();if(v==='m')drawM();scrollTo(0,0)}
+function listB(){const R=Object.values(DB).map(b=>{const P=compute(b),lc=[...new Set(Object.values(lmF(b)).filter(Boolean))];
+ return `<tr><td><b>${esc(b.name)}</b></td><td>${esc(b.syl||DS())}${b.items?' <i title="this batch has its own edited document">(edited)</i>':''}</td><td>${b.start||'–'}</td><td>${P?iso(P.end):'–'}</td><td>${b.ld.map(i=>DN[i]).join(', ')}</td><td>${b.pdy.map(i=>DN[i]).join(', ')}</td><td>${b.hpd} · ${b.ph}</td><td>${esc(lc.join(' / '))}</td><td>${esc(b.intake)}</td><td>${esc(b.code)}</td><td>${Object.values(exO(b)).filter(Boolean).length}/${examNums(items(b)).length}</td>
+ <td style="white-space:nowrap"><button data-a="o" data-n="${esc(b.name)}">Open</button> <button data-a="d" data-n="${esc(b.name)}">Copy</button> <button class="d" data-a="x" data-n="${esc(b.name)}">Delete</button></td></tr>`}).join('');
+ $('bl').innerHTML='<tr><th>Batch</th><th>Syllabus</th><th>Start</th><th>End</th><th>Lecture days</th><th>Practical day</th><th>Hours / day (lec · prac)</th><th>Lecturers</th><th>Intake</th><th>Batch code</th><th>Exams set</th><th></th></tr>'+R}
+/* batch setup */
+function build(){
+ $('ld').innerHTML=DN.map((n,i)=>`<label><input type="checkbox" data-k="ld" value="${i}"> ${n}</label>`).join('');
+ $('pd').innerHTML=DN.map((n,i)=>`<label><input type="checkbox" data-k="pdy" value="${i}"> ${n}</label>`).join('');
+
+ document.querySelectorAll('.setup input,.setup select,.setup textarea').forEach(e=>e.addEventListener('input',read))}
+const fillSel=()=>{$('sel').innerHTML=Object.keys(DB).map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')};
+const fillS=()=>{const o=Object.keys(SY).map(n=>`<option>${esc(n)}</option>`).join('');$('ssel').innerHTML=o;$('syl').innerHTML=o};
+function buildEX(){const s=DB[cur],ev=exO(s),n=examNums(items(s));$('ex').innerHTML=n.length?'<tr><th>Exam</th><th>Date</th><th>Check</th></tr>'+n.map(k=>`<tr><td>${esc(xlabel(items(s),k))}</td><td><input type="date" class="xd" data-i="${k}" value="${ev[k]||''}"></td><td id="xc${k}"></td></tr>`).join(''):'<tr><td>This syllabus has no exams.</td></tr>';
+ document.querySelectorAll('.xd').forEach(e=>e.addEventListener('input',read))}
+function buildLT(){const s=DB[cur],lm=lmF(s);
+ $('lt').innerHTML='<tr><th>Module</th><th>Name</th><th>Lecturer</th></tr>'+mods(items(s)).map(i=>`<tr><td>${MT(s).unit||'Module'} ${T(i.m)}</td><td>${esc(i.n)}</td><td><input type="text" data-m="${i.m}" list="ll" value="${esc(lm[i.m]||'')}"></td></tr>`).join('');
+ $('ll').innerHTML=[...new Set(Object.values(DB).flatMap(b=>Object.values(lmF(b))).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}
+function load(){const s=DB[cur];fillS();s.syl=SY[s.syl]?s.syl:DS();['name','start','intake','code','coord','mk2','hpd','ph','hol','syl'].forEach(k=>$(k).value=s[k]??'');
+ document.querySelectorAll('[data-k]').forEach(e=>e.checked=s[e.dataset.k].includes(+e.value));
+ exO(s);buildEX();buildLT();render()}
+function read(){const s=DB[cur];if(!s)return;const old=cur,os=s.syl;['intake','code','coord','mk2','hpd','ph','hol','start','syl'].forEach(k=>s[k]=$(k).value);
+ if(os!==s.syl&&(s.items||s.tx||s.po)){if(confirm('Switching syllabus discards the custom edits of this batch document. Continue?')){delete s.items;delete s.tx;delete s.po}else{s.syl=os;$('syl').value=os}}
+ ['ld','pdy'].forEach(k=>s[k]=[...document.querySelectorAll(`[data-k=${k}]:checked`)].map(e=>+e.value));
+ {const o={};document.querySelectorAll('.xd').forEach(e=>{if(e.value)o[e.dataset.i]=e.value});s.ex=o}
+ const nn=$('name').value.trim();if(nn&&nn!==old&&!DB[nn]){delete DB[old];s.name=nn;DB[nn]=s;cur=nn;fillSel()}
+ save();buildLT();if(os!==s.syl)buildEX();render()}
+let PLAN=null;
+function compute(s){
+ if(!s.start||!s.ld.length)return null;
+ const IT=items(s),lm=lmF(s),U=MT(s).unit||'Module',st=pd(s.start),hol=new Set(s.hol.match(/\d{4}-\d{2}-\d{2}/g)||[]),hpd=+s.hpd||6,rows=[],sd=[],ends=[];let n=0,load=1e9;const first={};const fm=(IT.find(i=>i.h)||{}).m;
+ const next=(d,days)=>nth(1,days,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),hol);let day=new Date(st.getFullYear(),st.getMonth(),st.getDate()-1);
+ for(const [ix,it] of IT.entries()){
+  if(it.o){n++;let d=next(day,s.ld);if(it.dov){d=pd(it.dov);if(!it.one)day=d}if(!it.dov||it.one)day=next(day,s.ld);sd.push(d);rows.push({...it,ix,d,l:it.lov||lm[fm]||''})}
+  else if(it.s||it.f){n++;const h=it.hr||3,n2=Math.max(1,Math.ceil(h/hpd)),fix=it.dov?pd(it.dov):null;let d,d2=null;
+   if(fix&&!it.one){d=day=fix;for(let q=1;q<n2;q++)day=next(day,s.ld);load=h-(n2-1)*hpd;if(n2>1)d2=day}
+   else{if(h>hpd){d=day=next(day,s.ld);for(let q=1;q<n2;q++)day=next(day,s.ld);load=h-(n2-1)*hpd;if(n2>1)d2=day}else{if(load+h>hpd){day=next(day,s.ld);load=0}load+=h;d=day}if(fix){d=fix;d2=null}}
+   if(d2)ends.push(d2);sd.push(d);if(it.s)first[it.m]??=n;rows.push({...it,ix,d,d2,l:it.lov||(it.s?(lm[it.m]||''):'')})}
+  else rows.push({...it,ix})}
+ const ev=exO(s),exd={};examNums(IT).forEach(n=>exd[n]=ev[n]?pd(ev[n]):null);const all=[...sd,...ends,...Object.values(exd).filter(Boolean)],end=new Date(Math.max(st,...all));
+ const names={};IT.forEach(i=>{if(i.h)names[i.m]=i.n});
+ const prac=[];
+ let pday=new Date(st.getFullYear(),st.getMonth(),st.getDate()-1);
+ if(s.pdy.length)for(let j=1;j<=250;j++){const po=(s.po||{})[j]||{},gen=next(pday,s.pdy),d=po.d?pd(po.d):gen;if(!gen||(!po.d&&d>end))break;pday=po.one?gen:d;if(po.del)continue;
+  const x=Object.entries(exd).filter(([k,e])=>e&&iso(e)===iso(d)).map(([k])=>xlabel(IT,+k));
+  const c=sd.filter(q=>q<=d).length;let a;
+  if(x.length)a='EXAM – '+x.join(', ');
+  else if(c<2)a='Practical – Orientation week';
+  else{let m=null,b=0;for(const q in first)if(first[q]<=c&&first[q]>b){b=first[q];m=+q}a=m===null?'Practical':`Practical – ${U} ${String(m).padStart(2,'0')}: ${names[m]||''}`}
+  prac.push({j,d,a:po.a||a,x:x.length,h:po.h})}
+ (s.pa||[]).forEach((r,k)=>{const d=pd(r.d);prac.push({j:'x'+k,d,a:r.a,x:0,h:r.h})});prac.sort((a,b)=>a.d-b.d);
+ return{rows,end,prac,exd}}
+function render(){
+ const s=DB[cur];if(!s)return;$('et').hidden=!EDIT;$('em').textContent=EDIT?'✏ Edit document: ON':'✏ Edit document: OFF';const P=PLAN=compute(s),w=[];
+ if(s.ld.some(i=>s.pdy.includes(i)))w.push('A weekday is set as both lecture day and practical day.');
+ if(!s.ld.length)w.push('Choose at least one lecture day.');if(items(s).some(i=>i.s&&(i.hr||3)>(+s.hpd||6)))w.push('Some sessions are longer than one class day, so they run over several days (shown as "date to date").');if(!s.pdy.length)w.push('Choose a practical day.');
+ document.querySelectorAll('.xd').forEach(e=>{const i=e.dataset.i,c=$('xc'+i);
+  if(!e.value)c.innerHTML='<span style="opacity:.6">not set</span>';
+  else if(s.pdy.includes(wd(pd(e.value))))c.innerHTML='<span class="ok">OK '+DN[wd(pd(e.value))]+'</span>';
+  else{c.innerHTML='<span class="w">⚠ not a practical day</span>';w.push('Exam '+String(i).padStart(2,'0')+' is not on a practical day.')}});
+ $('warn').innerHTML=w.length?w.map(x=>'<span class="w">⚠ '+esc(x)+'</span>').join('<br>'):'<span class="ok">Setup OK</span>';
+ if(!P){$('out').innerHTML='<p>Set a start day and at least one lecture day.</p>';return}
+const tx=s.tx||{},
+ X=(k,d)=>{const v=k in tx?tx[k]:d;return EDIT?`<span class="ed" contenteditable data-f="tx:${k}" data-o="${esc(v)}">${esc(v)}</span>`:esc(v)},
+ Ei=(ix,f,v)=>EDIT?`<span class="ed" contenteditable data-i="${ix}" data-f="${f}" data-o="${esc(v)}">${esc(v)}</span>`:esc(v),
+ TB=(ix,L)=>EDIT?`<div class="tb noprint">${L.map(k=>`<button data-act="${k[0]}" data-i="${ix}" title="${k[1]}">${k[2]}</button>`).join('')}</div>`:'',
+ VV=c=>`<span class="${EDIT?'':'v'}">${c}</span>`,
+ T=n=>String(n).padStart(2,'0'),fd=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ const cd=s.ld.map(i=>DN[i]).join(', '),pdt=s.pdy.map(i=>DN[i]).join(', ');
+ const mode=!s.ld.some(i=>i>4)?'Weekdays':!s.ld.some(i=>i<5)?'Weekend':'Weekdays & Weekend';
+ const IT=items(s),lm=lmF(s),mt=MT(s),U=mt.unit||'Module',names={};IT.forEach(i=>{if(i.h)names[i.m]=i.n});
+ const lecs=[...new Set(Object.values(lm).filter(Boolean))],co=s.coord||lecs[0]||'',m2=s.mk2||'',E=n=>'<td></td>'.repeat(n),sp='<tr class="sp"><td colspan="10"></td></tr>';
+ const dc=(r,ix)=>`<span class="dt" data-dt="l:${ix}" data-v="${iso(r.d)}" title="Click to change the date">${fs(r.d)}</span>`+(r.d2?'<br>to '+fs(r.d2):'');
+ const lc=(r,ix)=>VV(Ei(ix,'lov',r.l));
+ const TH=`<tr data-cx="head"><th><span class="v">Session</span></th><th>${X('h2','Date')}</th><th>${X('h3','Lec')}</th><th></th><th>${X('h5','H')}</th><th>${X('h6','Date')}</th><th>${X('h7','Started Time')}</th><th>${X('h8','Ended Time')}</th><th>${X('h9','Lecturer Name')}</th><th>${X('h10','Sign')}</th></tr>`;
+ const K=x=>`<tbody class="k">${x}</tbody>`;let hd='';
+ let h=`<div class="doc"><table class="g10"><colgroup><col width="30"><col width="66"><col width="43"><col width="296"><col width="32"><col width="56"><col width="48"><col width="43"><col width="51"><col width="58"></colgroup>
+<tbody class="k"><tr><td colspan="10" class="ttl">${mt.logo?`<img class="logo" src="${mt.logo}" alt="">`:''}${X('title',mt.title)}<br>${X('sub',mt.sub)}</td></tr>
+ <tr><td colspan="3" class="lb">${X('l1','Batch Name')}</td><td class="ct">${X('v1',s.name)}</td><td colspan="3" class="lb">${X('l2','Class Day')}</td><td colspan="3" class="ct">${X('v2',cd)}</td></tr>
+ <tr><td colspan="3" class="lb">${X('l3','Start Day')}</td><td class="ct">${X('v3',fd(pd(s.start)))}</td><td colspan="3" class="lb">${X('l4','Delivery Mode')}</td><td colspan="3" class="ct">${X('v4',mode)}</td></tr>
+ <tr><td colspan="3" class="lb">${X('l5','End Day')}</td><td class="ct">${X('v5',fd(P.end))}</td><td colspan="3" class="lb">${X('l6','Intake')}</td><td colspan="3" class="ct">${X('v6',s.intake)}</td></tr>
+ <tr><td colspan="3" class="lb">${X('l7','Lecturer')}</td><td class="ct">${X('v7',lecs.join(' / '))}</td><td colspan="3" class="lb">${X('l8','Batch Code')}</td><td colspan="3" class="ct">${X('v8',s.code)}</td></tr>
+ <tr><td colspan="3" class="lb">${X('l9','Class Hours per Day')}</td><td class="ct">${X('v9',s.hpd+' hours')}</td><td colspan="3" class="lb">${X('l10','Practical Day')}</td><td colspan="3" class="ct">${X('v10',pdt||'–')}</td></tr>
+ ${sp}${TH}`;
+ for(const r of P.rows){const ix=r.ix;
+  if(r.o)h+=`<tr data-cx="${ix}"><td class="ct">-</td><td class="ct">${dc(r,ix)}</td><td class="lec">${lc(r,ix)}</td><td>${X('orient',r.n||'Orientation Program')}</td><td class="ct">${Ei(ix,'hr',r.hr||3)}</td>${E(5)}</tr></tbody>`;
+  else if(r.h)hd=`<tr><td colspan="10" class="mh">${U} ${Ei(ix,'m',T(r.m))}: ${Ei(ix,'n',r.n)}${TB(ix,[['up','Move module up','▲'],['dn','Move module down','▼'],['ad','Add session','＋'],['de','Delete heading','✕']])}</td></tr>`;
+  else if(r.s){const n=r.t.length;h+=K(hd+`<tr data-cx="${ix}" style="height:19px"><td rowspan="${n}">${Ei(ix,'s',r.s)}</td><td rowspan="${n}" class="ct">${dc(r,ix)}${TB(ix,[['up','Move up','▲'],['dn','Move down','▼'],['ad','Add session after','＋'],['du','Duplicate','⧉'],['at','Add topic','t＋'],['de','Delete session','✕']])}</td><td rowspan="${n}" class="lec">${lc(r,ix)}</td><td>${Ei(ix,'t0',r.t[0])}</td><td rowspan="${n}" class="ct">${Ei(ix,'hr',r.hr||3)}</td>${('<td rowspan="'+n+'"></td>').repeat(5)}</tr>`+r.t.slice(1).map((x,q)=>`<tr class="cn" style="height:19px"><td>${Ei(ix,'t'+(q+1),x)}</td></tr>`).join(''));hd=''}
+  else if(r.f){h+=K(hd+`<tr><td>${X('finalS','S 37')}</td><td class="ct">${dc(r,ix)}</td><td colspan="8" class="ct">${X('final',r.n||'Releasing Final Project')}</td></tr>`);hd=''}
+  else if(r.x)h+=K(`<tr><td colspan="2">${TB(ix,[['up','Move up','▲'],['dn','Move down','▼'],['de','Delete exam row','✕']])}</td><td colspan="8" class="xr">${EDIT?'Exam numbers: '+Ei(ix,'x',r.x.join(', '))+' &nbsp;→&nbsp; ':''}${r.x.map(i=>`${Ei(ix,'xn'+i,xlabel(IT,i))} – ${P.exd[i]?fmt(P.exd[i]):'date not set'}`).join(' &nbsp;|&nbsp; ')}</td></tr>`)}
+ const pr=P.prac.map((p,no)=>{const j=p.j,ed=(k,v)=>EDIT?`<span class="ed" contenteditable data-f="po:${k}" data-j="${j}" data-o="${esc(v)}">${esc(v)}</span>`:esc(v);
+  return `<tr class="${p.x?'px':''}" style="height:19px"><td class="ct">${no+1}${TB(j,[['pdel','Delete practical row','✕']])}</td><td class="ct"><span class="dt" data-dt="p:${j}" data-v="${iso(p.d)}" title="Click to change the date">${p.d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})}</span></td><td class="ct">${DN[wd(p.d)]}</td><td>${ed('a',p.a)}</td><td class="ct">${ed('h',String(p.h??s.ph))}</td>${E(5)}</tr>`});
+ h+=K(sp+`<tr><th colspan="2">${X('t1','No')}</th><th colspan="2">${U}</th><th colspan="2">${X('t3','Lecturer')}</th><th colspan="2">${X('t4','Sign')}</th><td colspan="2" class="nb"></td></tr>`+
+  Object.keys(names).map(m=>`<tr><td colspan="2" class="ct">${U} ${T(m)}</td><td colspan="2">${Ei(IT.findIndex(i=>i.h&&i.m===+m),'n',names[m])}</td><td colspan="2">${EDIT?`<span class="ed" contenteditable data-f="lm" data-m="${m}" data-o="${esc(lm[m]||'')}">${esc(lm[m]||'')}</span>`:esc(lm[m]||'')}</td><td colspan="2"></td><td colspan="2" class="nb"></td></tr>`).join(''))+
+  K(sp+`<tr style="height:44px"><th colspan="2">${X('a1','Released Date')}</th><th>${VV(U+'_No')}</th><th>${X('a3','Assignment')}</th><th colspan="2">${VV(X('a4','1st Marker'))}</th><th>${X('a5','Sign')}</th><th colspan="2">${VV(X('a6','2nd Marker'))}</th><th>${X('a7','sign')}</th></tr>`+
+  IT.map((q,ix)=>q.a?`<tr style="height:70px"><td colspan="2" class="ct">${Ei(ix,'rel',q.rel??tx['rel'+ix]??'')}${TB(ix,[['de','Delete assignment','✕']])}</td><td class="ct">${Ei(ix,'a0',q.a[0])}</td><td class="ct">${Ei(ix,'a1',q.a[1])}</td><td colspan="2" class="lec">${VV(Ei(ix,'m1',q.m1??(lm[q.a[0]]||lm[Object.keys(names).pop()]||'')))}</td><td></td><td colspan="2" class="lec">${VV(Ei(ix,'mk',q.mk??tx['mk'+ix]??m2))}</td><td></td></tr>`:'').join(''))+
+  K(sp+`<tr><td colspan="3" class="lb">${X('c1','Coordinator')}</td><td>${X('co',co)}</td><td colspan="3" rowspan="2" class="ct">${X('c3','Signature')}</td><td colspan="3" class="nb"></td></tr>
+  <tr><td colspan="3" class="lb">${X('c2','Batch End Day')}</td><td>${X('ed',fd(P.end))}</td><td colspan="3" class="nb"></td></tr>
+  <tr style="height:70px"><td colspan="3" class="ct">${X('c4','Remark')}</td><td>${X('rem','')}</td><td colspan="3"></td><td colspan="3" class="nb"></td></tr>`);
+ h+='</table><table class="g10 pc">'+h.match(/<colgroup>.*?<\/colgroup>/)[0]+K(`<tr><td colspan="10" class="ttl" style="height:34px">${X('ptitle','Practical Day & Module Exam Calendar')}</td></tr>
+  <tr><th>${X('p1','No')}</th><th>${X('p2','Date')}</th><th>${X('p3','Day')}</th><th>${X('p4','Practical / Exam activity')}</th><th>${X('p5','H')}</th><th>${X('p6','Date')}</th><th>${X('p7','Started Time')}</th><th>${X('p8','Ended Time')}</th><th>${X('p9','Lecturer Name')}</th><th>${X('p10','Sign')}</th></tr>`+pr.slice(0,4).join(''))+'<tbody>'+pr.slice(4).join('')+'</tbody></table></div>';
+ $('out').innerHTML=h;addCols(mt.cols||[])}
+function csv(){const s=DB[cur],P=PLAN;if(!P)return;const L=[['Type','Session','Date','Day','Lecturer','Hours','Content','Last day',...(MT(s).cols||[]).map(c=>c.name)]];const CC=r=>(MT(s).cols||[]).map(c=>(r.c||{})[c.id]||'');
+ for(const r of P.rows){if(r.o)L.push(['Lecture','-',iso(r.d),DN[wd(r.d)],r.l,r.hr||3,r.n||'Orientation Program','',...CC(r)]);
+  else if(r.s)L.push(['Lecture',r.s,iso(r.d),DN[wd(r.d)],r.l,r.hr||3,r.t.join(' | '),r.d2?iso(r.d2):'',...CC(r)]);
+  else if(r.f)L.push(['Lecture','S 37',iso(r.d),DN[wd(r.d)],'','',r.n||'Releasing Final Project'])}
+ P.prac.forEach(p=>L.push([p.x?'Exam':'Practical','',iso(p.d),DN[wd(p.d)],'',p.h??s.ph,p.a]));
+ const t='\ufeff'+L.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=cur.replace(/\W+/g,'_')+'_lesson_plan.csv';a.click()}
+
+/* syllabus editor */
+function msg(t,bad){$('smsg').innerHTML=`<span class="${bad?'w':'ok'}">${esc(t)}</span>`}
+function loadS(){if(!SY[sc])sc=DS();fillS();const y=SY[sc],m=y.meta,it=y.items;$('ssel').value=sc;$('sname').value=sc;$('stx').value=toText(it,m.unit);
+ $('stitle').value=m.title||'';$('ssub').value=m.sub||'';$('shpd').value=m.hpd||'6';$('sph').value=m.ph||'3';
+ document.querySelectorAll('[data-s=ld]').forEach(e=>e.checked=(m.ld||[]).includes(+e.value));document.querySelectorAll('[data-s=pdy]').forEach(e=>e.checked=(m.pdy||[]).includes(+e.value));
+ $('slp').style.display=m.logo?'inline':'none';$('slp').src=m.logo||'';
+ $('sinfo').textContent=`${mods(it).length} ${(m.unit||'Module').toLowerCase()}s · ${it.filter(i=>i.s).length} sessions · ${it.reduce((a,i)=>a+((i.s||i.o)?(i.hr||3):0),0)} lecture hours · used by ${Object.values(DB).filter(b=>b.syl===sc).length} batch(es)`;$('smsg').innerHTML='';buildSH();drawG();if(typeof studioLoad==='function')studioLoad()}
+function buildSH(){const m=SY[sc].meta,it=SY[sc].items,o=it.find(i=>i.o),inp=(d,v,p)=>`<input type="number" min="0.5" step="0.5" data-h="${d}" value="${v}" placeholder="${p||''}" style="width:90px">`;
+ $('sh').innerHTML='<tr><th>Item</th><th>Sessions</th><th>Hours per session</th><th>Total hours</th></tr>'+(o?`<tr><td>Orientation</td><td>1</td><td>${inp('o',o.hr||3)}</td><td>${o.hr||3}</td></tr>`:'')+
+ mods(it).map(i=>{const ss=it.filter(x=>x.s&&x.m===i.m),tot=ss.reduce((a,x)=>a+(x.hr||3),0),u=ss.length&&ss.every(x=>(x.hr||3)===(ss[0].hr||3));return `<tr><td>${esc(m.unit||'Module')} ${T(i.m)}: ${esc(i.n)}</td><td>${ss.length}</td><td>${inp(i.m,u?(ss[0].hr||3):'','mixed')}</td><td>${tot}</td></tr>`}).join('')+
+ `<tr><td><b>All sessions</b></td><td>${it.filter(x=>x.s).length}</td><td>${inp('all','','set all')}</td><td><b>${it.reduce((a,i)=>a+((i.s||i.o)?(i.hr||3):0),0)}</b></td></tr>`}
+$('sh').addEventListener('change',e=>{const el=e.target,v=+el.value,k=el.dataset.h;if(!k||!(v>0))return;const r=parse($('stx').value);if(r.err)return msg(r.err,1);
+ r.items.forEach(i=>{if(k==='all'){if(i.s)i.hr=v}else if(k==='o'){if(i.o)i.hr=v}else if(i.s&&i.m==+k)i.hr=v});SY[sc].items=carry(SY[sc].items,r.items);save();loadS();msg('Hours updated ✓')});
+$('ssel').onchange=()=>{sc=$('ssel').value;loadS()};
+const newSyl=(copy)=>{const n=(prompt('Name of the new syllabus:')||'').trim();if(!n||SY[n])return;
+ SY[n]=copy?JSON.parse(JSON.stringify(SY[sc])):{items:[{o:1,hr:3},{h:1,m:1,n:'First module'},{s:'S 01',m:1,t:['First topic'],hr:3}],meta:{...BM(),title:n}};sc=n;save();loadS();msg(copy?'Copy created – change the title, topics and hours, then save.':'New syllabus created – build it in the table below. Changes save automatically.');if(!copy)$('gcard').scrollIntoView()};
+$('snew').onclick=()=>newSyl(0);$('scopy').onclick=()=>newSyl(1);
+$('sdel').onclick=()=>{if(Object.keys(SY).length<2)return alert('Keep at least one syllabus.');if(Object.values(DB).some(b=>b.syl===sc))return alert('This syllabus is used by a batch. Change those batches first.');if(!confirm('Delete syllabus '+sc+'?'))return;delete SY[sc];save();loadS()};
+$('sname').onchange=()=>{const nn=$('sname').value.trim();if(!nn||nn===sc)return;if(SY[nn]){msg('A syllabus with that name exists.',1);$('sname').value=sc;return}SY[nn]=SY[sc];delete SY[sc];Object.values(DB).forEach(b=>{if(b.syl===sc)b.syl=nn});sc=nn;save();loadS()};
+$('ssave').onclick=()=>{const r=parse($('stx').value);if(r.err)return msg(r.err,1);SY[sc].items=carry(SY[sc].items,r.items);if(r.unit)SY[sc].meta.unit=r.unit;save();loadS();msg('Saved ✓ – batches using this syllabus now follow it. Check lecturer assignments for any new modules.')};
+[['stitle','title'],['ssub','sub'],['shpd','hpd'],['sph','ph']].forEach(([id,k])=>$(id).addEventListener('input',()=>{SY[sc].meta[k]=$(id).value;save()}));
+$('sld').innerHTML=DN.map((n,i)=>`<label><input type="checkbox" data-s="ld" value="${i}"> ${n}</label>`).join('');$('spd').innerHTML=DN.map((n,i)=>`<label><input type="checkbox" data-s="pdy" value="${i}"> ${n}</label>`).join('');
+[['sld','ld'],['spd','pdy']].forEach(([id,k])=>$(id).addEventListener('input',()=>{SY[sc].meta[k]=[...$(id).querySelectorAll(':checked')].map(e=>+e.value);save()}));
+$('slogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,400/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);SY[sc].meta.logo=c.toDataURL('image/png');save();loadS()};im.src=r.result};r.readAsDataURL(f)};
+$('slc').onclick=()=>{SY[sc].meta.logo='';save();loadS()};
+
+/* Advanced syllabus studio: additive metadata layer; existing planner data remains intact. */
+const COURSE_FIELDS=['code','award','level','duration','credits','mode','owner','version','effective','status','description','aim','audience','prereq','outcomes','methods','assessment','resources','quality'];
+const courseMeta=()=>{const m=SY[sc].meta;m.course=m.course||{};m.moduleSpecs=m.moduleSpecs||{};return m};
+function studioSaveField(id,key){const m=courseMeta();m.course[key]=$(id).value;save();$('studioStatus').textContent='Saved automatically ✓'}
+function studioModules(){const it=SY[sc].items,ms=mods(it);$('cm-module').innerHTML=ms.length?ms.map(x=>`<option value="${x.m}">${esc((SY[sc].meta.unit||'Module')+' '+x.m+' — '+x.n)}</option>`).join(''):'<option value="">Add a module in the syllabus builder first</option>';studioLoadModule()}
+function studioLoadModule(){const id=$('cm-module').value,m=courseMeta(),d=m.moduleSpecs[id]||{};[['mm-summary','summary'],['mm-outcomes','outcomes'],['mm-activities','activities'],['mm-evidence','evidence'],['mm-resources','resources']].forEach(([el,k])=>$(el).value=d[k]||'')}
+function studioStoreModule(){const id=$('cm-module').value;if(!id)return;const m=courseMeta(),d=m.moduleSpecs[id]||{};[['mm-summary','summary'],['mm-outcomes','outcomes'],['mm-activities','activities'],['mm-evidence','evidence'],['mm-resources','resources']].forEach(([el,k])=>d[k]=$(el).value);m.moduleSpecs[id]=d;save();$('studioStatus').textContent='Module specification saved ✓'}
+function studioLoad(){const m=courseMeta(),c=m.course;COURSE_FIELDS.forEach(k=>{const el=$('cm-'+k);if(el)el.value=c[k]??(k==='status'?'Draft':'')});studioModules();const total=SY[sc].items.reduce((a,x)=>a+((x.s||x.o)?(+x.hr||3):0),0);$('studioStats').textContent=`${mods(SY[sc].items).length} modules · ${SY[sc].items.filter(x=>x.s).length} sessions · ${total} scheduled hours`}
+function studioBlank(){if(!confirm('Start a new blank syllabus? This creates a separate syllabus and keeps existing syllabuses unchanged.'))return;let n=(prompt('New course / syllabus name:')||'').trim();if(!n)return;if(SY[n])return alert('A syllabus with that name already exists.');SY[n]={items:[],meta:{...BM(),title:n,sub:'Course syllabus',unit:'Module',course:{status:'Draft',version:'1.0'},moduleSpecs:{}}};sc=n;save();loadS();studioLoad();$('studioStatus').textContent='Blank syllabus created. Add modules and sessions below.'}
+function studioTemplate(){const choices=['Short professional course','Diploma programme','IT / computing course','Practical skills course'];const pick=prompt('Choose a template:\\n1. Short professional course\\n2. Diploma programme\\n3. IT / computing course\\n4. Practical skills course','2');if(!pick)return;const templates={
+'1':{duration:'8 weeks',level:'Professional development',methods:'Interactive workshops\\nDemonstrations\\nGuided practice\\nIndependent study',assessment:'Practical task 40%\\nKnowledge test 30%\\nFinal applied project 30%'},
+'2':{duration:'6–12 months',level:'Diploma',methods:'Lectures\\nLaboratory sessions\\nGroup activities\\nAssignments\\nCapstone project',assessment:'Assignments 30%\\nExaminations 30%\\nFinal project 40%'},
+'3':{duration:'6 months',level:'Certificate / Diploma',methods:'Concept lessons\\nSoftware demonstrations\\nComputer laboratory practice\\nProject-based learning',assessment:'Practical assignments 30%\\nTheory assessment 20%\\nModule examinations 20%\\nFinal project 30%'},
+'4':{duration:'4–12 weeks',level:'Skills development',methods:'Demonstration\\nHands-on practice\\nCoached exercises\\nPortfolio development',assessment:'Observed practical tasks 50%\\nSkills portfolio 30%\\nKnowledge check 20%'}};
+const t=templates[pick];if(!t)return alert('Choose a number from 1 to 4.');const c=courseMeta().course;Object.assign(c,t);c.status='Draft';c.version=c.version||'1.0';studioLoad();save();$('studioStatus').textContent='Template applied. Edit the suggested fields to fit your course.'}
+function studioExport(){const payload={format:'DIIT-Syllabus',version:1,name:sc,items:SY[sc].items,meta:SY[sc].meta};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(sc.replace(/[^a-z0-9-_]+/gi,'_')||'syllabus')+'.json';a.click();URL.revokeObjectURL(url)}
+function studioImport(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.items)||!x.meta)throw Error('This file is not a supported syllabus export.');let n=(x.name||'Imported syllabus').trim();if(SY[n]&&!confirm('A syllabus named "'+n+'" already exists. Replace it?'))return;if(Object.values(DB).some(b=>b.syl===n)&&SY[n])return alert('This syllabus is used by a batch. Import it under a different name to protect existing batch plans.');SY[n]={items:x.items,meta:x.meta};SY[n].meta.course=SY[n].meta.course||{};SY[n].meta.moduleSpecs=SY[n].meta.moduleSpecs||{};sc=n;save();loadS();studioLoad();$('studioStatus').textContent='Syllabus imported successfully ✓'}catch(e){alert('Import failed: '+e.message)}};r.readAsText(file)}
+function studioPreview(){const m=courseMeta(),c=m.course,it=SY[sc].items,esc2=esc;const title=m.title||sc;const modules=mods(it).map(mod=>{const d=m.moduleSpecs[mod.m]||{},sessions=it.filter(x=>x.s&&x.m===mod.m);return `<section><h3>${esc2(m.unit||'Module')} ${mod.m}: ${esc2(mod.n)}</h3>${d.summary?`<p>${esc2(d.summary)}</p>`:''}${d.outcomes?`<b>Module learning outcomes</b><ul>${d.outcomes.split('\\n').filter(Boolean).map(x=>`<li>${esc2(x)}</li>`).join('')}</ul>`:''}<p><b>Scheduled sessions:</b> ${sessions.length} · <b>Hours:</b> ${sessions.reduce((a,x)=>a+(+x.hr||3),0)}</p>${sessions.map(x=>`<p><b>${esc2(x.s)}</b> — ${esc2((x.t||[]).join('; '))}</p>`).join('')}${d.activities?`<p><b>Activities:</b> ${esc2(d.activities)}</p>`:''}${d.evidence?`<p><b>Assessment evidence:</b> ${esc2(d.evidence)}</p>`:''}${d.resources?`<p><b>Resources:</b> ${esc2(d.resources)}</p>`:''}</section>`}).join('');
+const field=(label,key)=>c[key]?`<h3>${label}</h3><p>${esc2(c[key]).replace(/\\n/g,'<br>')}</p>`:'';const win=window.open('','_blank');if(!win)return alert('Allow pop-ups to preview the syllabus.');win.document.write(`<!doctype html><html><head><title>${esc2(title)}</title><style>body{font:14px/1.55 Arial,sans-serif;color:#222;max-width:900px;margin:35px auto;padding:0 24px}h1{color:#1f3864}h2{border-bottom:2px solid #1f3864;padding-bottom:6px;color:#1f3864}h3{margin-bottom:4px;color:#334155}section{page-break-inside:avoid;border-bottom:1px solid #ddd;padding:8px 0}li{margin:4px 0}.meta{color:#555}button{padding:8px 14px}@media print{button{display:none}}</style></head><body><button onclick="print()">Print / Save PDF</button><h1>${esc2(title)}</h1><p class="meta">${esc2(c.award||m.title||'')} · ${esc2(c.code||'')} · ${esc2(c.level||'')} · ${esc2(c.duration||'')}</p>${field('Course description','description')}${field('Course aim','aim')}${field('Target learners','audience')}${field('Entry requirements','prereq')}${field('Course learning outcomes','outcomes')}${field('Teaching and learning approach','methods')}<h2>Course structure</h2>${modules}${field('Assessment strategy','assessment')}${field('Learning resources','resources')}${field('Quality assurance','quality')}<p class="meta">Version ${esc2(c.version||'1.0')} · ${esc2(c.status||'Draft')} · ${esc2(c.effective||'')}</p></body></html>`);win.document.close()}
+COURSE_FIELDS.forEach(k=>{const el=$('cm-'+k);if(el)el.addEventListener('change',()=>studioSaveField('cm-'+k,k))});
+[['mm-summary','summary'],['mm-outcomes','outcomes'],['mm-activities','activities'],['mm-evidence','evidence'],['mm-resources','resources']].forEach(([id,k])=>$(id).addEventListener('change',studioStoreModule));
+$('cm-module').onchange=studioLoadModule;$('blankCourse').onclick=studioBlank;$('templateCourse').onclick=studioTemplate;$('exportCourse').onclick=studioExport;$('importCourse').onclick=()=>$('courseFile').click();$('courseFile').onchange=e=>{if(e.target.files[0])studioImport(e.target.files[0]);e.target.value=''};$('previewCourse').onclick=studioPreview;
+
+/* assign modules */
+$('lt').addEventListener('input',e=>{const m=e.target.dataset.m;if(m){DB[cur].lm[m]=e.target.value;save();render()}});
+$('ab').onclick=()=>{const s=DB[cur],a=+$('af').value||0,b=+$('at').value||0,l=$('al').value.trim();if(!a||!b)return alert('Enter the first and last module number.');mods(items(s)).forEach(i=>{if(i.m>=a&&i.m<=b)s.lm[i.m]=l});save();buildLT();render()};
+
+/* ---- full document editing ---- */
+function commit(el,v){const s=DB[cur],f=el.dataset.f;
+ if(f.startsWith('tx:')){(s.tx=s.tx||{})[f.slice(3)]=v;return}
+ if(f.startsWith('po:')){const k=f.slice(3),o=prow(s,el.dataset.j);
+  if(k==='d'){if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(pd(v)))o.d=v;else if(el.dataset.j[0]!=='x')delete o.d}else if(v)o[k]=v;else delete o[k];return}
+ if(f==='lm'){lmF(s)[el.dataset.m]=v;return}
+ own(s);const it=s.items[+el.dataset.i];if(!it)return;
+ if(f==='s')it.s=v;
+ else if(f==='hr'){const n=parseFloat(v);if(n>0)it.hr=n}
+ else if(f==='dov'){if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(pd(v)))it.dov=v;else delete it.dov}
+ else if(f==='lov'){if(!v||v===lmF(s)[it.m])delete it.lov;else it.lov=v}
+ else if(/^t\d+$/.test(f)){const k=+f.slice(1);if(v)it.t[k]=v;else if(it.t.length>1)it.t.splice(k,1)}
+ else if(f==='n')it.n=v;
+ else if(f.startsWith('cc:'))(it.c=it.c||{})[f.slice(3)]=v;
+ else if(f==='rel'||f==='mk'||f==='m1'){it[f]=v;if(s.tx)delete s.tx[f+el.dataset.i]}
+ else if(/^xn\d+$/.test(f)){const k=f.slice(2);it.nm=it.nm||{};if(v)it.nm[k]=v;else delete it.nm[k]}
+ else if(f==='m'){it.m=+v||it.m}
+ else if(f==='x')it.x=(v.match(/\d+/g)||[]).map(Number);
+ else if(f==='a0')it.a[0]=+v||it.a[0];
+ else if(f==='a1')it.a[1]=v;
+ renorm(s.items)}
+function act(a,i){const s=DB[cur];
+ if(a==='pdel'){pdelete(s,i);save();render();return}
+ if(a==='padd'){if(paddRow(s)){save();render()}return}
+ own(s);const it=s.items;i=+i;
+ const he=j=>{let e=it.length;for(let q=j+1;q<it.length;q++)if(it[q].h){e=q;break}return e};
+ if(a==='up'||a==='dn'){const x=it[i];
+  if(x.h){if(a==='up'){let p=-1;for(let q=i-1;q>=0;q--)if(it[q].h){p=q;break}if(p<0)return;it.splice(p,0,...it.splice(i,he(i)-i))}
+   else{const e=he(i);if(e>=it.length)return;it.splice(i,0,...it.splice(e,he(e)-e))}}
+  else{const j=a==='up'?i-1:i+1;if(j<0||j>=it.length||it[j].h||it[j].o)return;[it[i],it[j]]=[it[j],it[i]]}}
+ else if(a==='de'){if(it[i].h&&!confirm('Delete this heading? Its sessions stay and join the previous module.'))return;if(it[i].s&&!confirm('Delete this session?'))return;it.splice(i,1)}
+ else if(a==='ad'){const x=it[i],nn=Math.max(0,...it.filter(q=>q.s).map(q=>+(q.s.match(/\d+/)||[0])[0]))+1;it.splice(i+1,0,{s:'S '+String(nn).padStart(2,'0'),m:x.m,t:['New topic'],hr:3})}
+ else if(a==='du')it.splice(i+1,0,JSON.parse(JSON.stringify(it[i])));
+ else if(a==='at')it[i].t.push('New topic');
+ else if(a==='mod'){const mx=Math.max(0,...mods(it).map(q=>q.m))+1,f=it.findIndex(q=>q.f);it.splice(f<0?it.length:f,0,{h:1,m:mx,n:'New module'},{s:'S new',m:mx,t:['New topic'],hr:3})}
+ else if(a==='exam'){const mx=Math.max(0,...examNums(it))+1,f=it.findIndex(q=>q.f);it.splice(f<0?it.length:f,0,{x:[mx]})}
+ else if(a==='asg')it.push({a:[(mods(it)[0]||{m:1}).m,'New assignment']});
+ else if(a==='rst'){if(!confirm('Discard ALL edits made to this batch document?'))return;delete s.items;delete s.tx;delete s.po;delete s.pa}
+ renorm(s.items||[]);save();buildEX();buildLT();render()}
+const O=$('out');
+O.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.i)});
+O.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.f&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+O.addEventListener('paste',e=>{if(e.target.dataset&&e.target.dataset.f){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text'))}});
+O.addEventListener('focusout',e=>{const el=e.target;if(!el.dataset||!el.dataset.f)return;const v=el.innerText.trim();if(v===(el.dataset.o??''))return;
+ const r=e.relatedTarget,nx=r&&r.dataset&&r.dataset.f?r.dataset:null;
+ commit(el,v);save();buildEX();buildLT();render();
+ if(nx){const q=`[data-f="${nx.f}"]`+(nx.i!=null?`[data-i="${nx.i}"]`:'')+(nx.j!=null?`[data-j="${nx.j}"]`:'')+(nx.m!=null?`[data-m="${nx.m}"]`:'');const n=O.querySelector(q);if(n)n.focus()}});
+$('em').onclick=()=>{EDIT=!EDIT;render()};
+document.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>act(b.dataset.top,0));
+/* ---- Modules & exams manager ---- */
+let MT_='b';const OPEN=new Set();
+function mctx(){const s=DB[cur];if(MT_!=='b'&&!SY[MT_.slice(2)])MT_='b';
+ if(MT_==='b')return{b:1,s,it:items(s),meta:MT(s),lm:lmF(s),bs:[s]};
+ const n=MT_.slice(2),y=SY[n];return{b:0,n,y,it:y.items,meta:y.meta,lm:y.meta.lm=y.meta.lm||{},bs:Object.values(DB).filter(b=>b.syl===n&&!b.items)}}
+const blockEnd=(it,i)=>{let q=i+1;while(q<it.length&&!it[q].h&&!it[q].f&&!it[q].a)q++;return q};
+const hIdx=(it,m)=>it.findIndex(q=>q.h&&q.m===m);
+function addToModule(it,m,x){const h=hIdx(it,m);if(h<0)return;let at=h+1;for(let q=h+1;q<blockEnd(it,h);q++)if(it[q].s)at=q+1;it.splice(at,0,x)}
+function placeExam(it,x,pos){if(pos==='end'){const a=it.findIndex(q=>q.a);it.splice(a<0?it.length:a,0,x)}
+ else{const h=hIdx(it,+pos);it.splice(h<0?it.length:blockEnd(it,h),0,x)}}
+function examPos(it,i){if(it.slice(0,i).some(q=>q.f))return'end';for(let q=i-1;q>=0;q--)if(it[q].h)return String(it[q].m);return'end'}
+const nextS=it=>'S '+T(Math.max(0,...it.filter(q=>q.s).map(q=>+(q.s.match(/\d+/)||[0])[0]))+1);
+const remapKeys=(o,map)=>{const n={};for(const[k,v]of Object.entries(o||{}))n[map[k]??k]=v;return n};
+function renumberModules(c){const map={};mods(c.it).forEach((h,k)=>map[h.m]=k+1);
+ c.it.forEach(i=>{if((i.h||i.s)&&map[i.m]!==undefined)i.m=map[i.m];if(i.a&&map[i.a[0]]!==undefined)i.a[0]=map[i.a[0]]});
+ c.bs.forEach(b=>b.lm=remapKeys(lmF(b),map));if(!c.b)c.meta.lm=remapKeys(c.meta.lm,map);OPEN.clear()}
+function renumberExams(c){const map={};let n=0;c.it.forEach(i=>{if(i.x)i.x.forEach(k=>{if(!(k in map))map[k]=++n})});
+ c.it.forEach(i=>{if(i.x){i.x=i.x.map(k=>map[k]);if(i.nm)i.nm=remapKeys(i.nm,map)}});c.bs.forEach(b=>b.ex=remapKeys(exO(b),map))}
+function renumberSessions(it){let n=0,prev=null;it.forEach(i=>{if(i.s){if(i.s!==prev){n++;prev=i.s}i.s='S '+T(n)}})}
+function refresh(){save();buildEX();buildLT();render();drawM()}
+const btn=(op,i,label,title,cls)=>`<button type="button" data-op="${op}" data-i="${i}" title="${title||''}" class="${cls||''}">${label}</button>`;
+const inp=(f,i,v,type,w,extra)=>`<input type="${type||'text'}" data-mf="${f}" data-i="${i}" value="${esc(v??'')}" style="width:${w||'100%'}" ${extra||''}>`;
+const opts=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`).join('');
+function drawM(){if($('v-m').hidden)return;const c=mctx(),{it,meta}=c,U=meta.unit||'Module',s=DB[cur];
+ $('mt').innerHTML=opts([['b','Only this batch: '+cur],...Object.keys(SY).map(n=>['s:'+n,'Syllabus (master): '+n])],MT_);
+ $('mnote').innerHTML=c.b?(s.items?'This batch has its own copy, so syllabus changes no longer reach it. '+btn('revert','0','Go back to the syllabus')+' '+btn('push','0','Copy this batch’s version into the syllabus'):'Your first change here gives this batch its own copy. Other batches are not affected.')
+  :`Changes here reach ${c.bs.length} batch(es) that follow this syllabus. Batches with their own copy stay as they are.`;
+ const M=mods(it),ML=M.map(h=>[h.m,`${U} ${T(h.m)}: ${h.n}`]);
+ $('mmods').innerHTML=M.map(h=>{const i=it.indexOf(h),end=blockEnd(it,i),ss=it.slice(i+1,end).map((q,k)=>[q,i+1+k]).filter(([q])=>q.s),hrs=ss.reduce((a,[q])=>a+(q.hr||3),0);
+  return `<details class="mod" data-mod="${h.m}" ${OPEN.has(h.m)?'open':''}><summary><b>${esc(U)} ${T(h.m)}</b> ${esc(h.n)} <small>(${ss.length} sessions · ${hrs} h)</small></summary>
+  <div class="row"><label>No.${inp('m',i,h.m,'number','70px','min="1"')}</label><label class="grow">Name${inp('n',i,h.n)}</label>${c.b?`<label>Lecturer${inp('lec',i,c.lm[h.m]||'','text','180px','list="ll"')}</label>`:''}</div>
+  <div class="bar">${btn('mup',i,'▲ Up')}${btn('mdn',i,'▼ Down')}${btn('mdup',i,'⧉ Duplicate')}${btn('sadd',i,'＋ Session')}${btn('eadd',i,'＋ Exam after this '+U.toLowerCase())}${btn('mdel',i,'✕ Delete '+U.toLowerCase(),'Deletes its sessions too','d')}</div>
+  ${ss.map(([q,j])=>`<div class="ses"><div class="row"><label>Session${inp('s',j,q.s,'text','80px')}</label><label>Hours${inp('hr',j,q.hr||3,'number','75px','min="0.5" step="0.5"')}</label><label class="grow">Move to<select class="f" data-mf="move" data-i="${j}">${opts(ML,h.m)}</select></label></div>
+  <label>Topics (one per line)<textarea data-mf="t" data-i="${j}" rows="${Math.min(10,q.t.length+1)}">${esc(q.t.join('\n'))}</textarea></label>
+  <div class="bar">${btn('up',j,'▲')}${btn('dn',j,'▼')}${btn('dup',j,'⧉ Duplicate')}${btn('del',j,'✕ Delete session','','d')}</div></div>`).join('')}</details>`}).join('')||'<p>No modules yet.</p>';
+ const pos=[...M.map(h=>[h.m,'After '+U+' '+T(h.m)]),['end','At the end']];
+ $('mex').innerHTML='<tr><th>No.</th><th>Exam name</th>'+(c.b?'<th>Date</th>':'')+'<th>Position in plan</th><th></th></tr>'+it.map((q,i)=>q.x?q.x.map((k,p)=>`<tr><td>${inp('xno',i,k,'number','65px',`min="1" data-ek="${k}"`)}</td><td>${inp('xnm',i,(q.nm||{})[k]||'','text','100%',`data-ek="${k}" placeholder="Exam ${T(k)}"`)}</td>${c.b?`<td>${inp('xd',i,exO(s)[k]||'','date','150px',`data-ek="${k}"`)}</td>`:''}<td><select class="f" data-mf="xpos" data-i="${i}" data-ek="${k}">${opts(pos,examPos(it,i))}</select></td><td>${btn('xdel',i+':'+k,'✕','Delete this exam','d')}</td></tr>`).join(''):'').join('');
+ $('mas').innerHTML=`<tr><th>${esc(U)}</th><th>Assignment title</th>${c.b?'<th>Release date</th><th>2nd marker</th>':''}<th></th></tr>`+it.map((q,i)=>q.a?`<tr><td><select class="f" data-mf="am" data-i="${i}">${opts([...ML,...(M.some(h=>h.m===q.a[0])?[]:[[q.a[0],'Whole course ('+q.a[0]+')']])],q.a[0])}</select></td><td>${inp('at',i,q.a[1])}</td>${c.b?`<td>${inp('rel',i,q.rel||'','text','130px')}</td><td>${inp('mk',i,q.mk??s.mk2??'','text','140px','list="ll"')}</td>`:''}<td>${btn('del',i,'✕','Delete assignment','d')}</td></tr>`:'').join('');
+ const o=it.findIndex(q=>q.o),f=it.findIndex(q=>q.f);
+ $('mother').innerHTML=(o<0?btn('oadd','0','＋ Add orientation'):`<div class="row"><label class="grow">Orientation title${inp('on',o,it[o].n||'Orientation Program')}</label><label>Hours${inp('hr',o,it[o].hr||3,'number','75px','min="0.5" step="0.5"')}</label>${btn('del',o,'✕ Remove','','d')}</div>`)+
+  (f<0?btn('fadd','0','＋ Add final project row'):`<div class="row"><label class="grow">Final project row${inp('fn',f,it[f].n||'Releasing Final Project')}</label>${btn('del',f,'✕ Remove','','d')}</div>`);
+ $('mpcard').hidden=!c.b;
+ if(c.b){const P=compute(s);$('mpr').innerHTML=!P?'<tr><td>Set a start day first.</td></tr>':'<tr><th>Date</th><th>Activity</th><th>Hours</th><th></th></tr>'+P.prac.map(p=>`<tr><td>${inp('pd',p.j,iso(p.d),'date','150px')}</td><td>${inp('pa',p.j,p.a)}</td><td>${inp('ph',p.j,p.h??s.ph,'number','75px','min="0.5" step="0.5"')}</td><td>${btn('pdel',p.j,'✕','Remove this row','d')}</td></tr>`).join('');
+  const n=Object.values(s.po||{}).filter(x=>x.del).length;$('mprr').hidden=!n;$('mprr').textContent=`Restore ${n} removed row(s)`}}
+/* practical rows: numeric key = generated row, "x0" = row you added */
+function prow(s,j){j=String(j);return j[0]==='x'?s.pa[+j.slice(1)]:((s.po=s.po||{})[j]=s.po[j]||{})}
+function pdelete(s,j){const r=prow(s,j);if(String(j)[0]==='x')s.pa.splice(+String(j).slice(1),1);else r.del=1}
+function paddRow(s){const d=prompt('Date of the new practical row (YYYY-MM-DD):',s.start);if(!d)return false;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(pd(d))){alert('Invalid date.');return false}(s.pa=s.pa||[]).push({d,a:'Practical'});return true}
+function mop(op,arg){const s=DB[cur];let c=mctx();
+ if(op==='revert'){if(!confirm('Discard this batch’s own modules, sessions, exams and assignments, and follow the syllabus again?'))return;delete s.items;return refresh()}
+ if(op==='push'){if(!confirm('Replace the syllabus "'+s.syl+'" with this batch’s version? Other batches following it will change.'))return;SY[s.syl].items=JSON.parse(JSON.stringify(s.items)).map(i=>{delete i.dov;delete i.one;delete i.lov;delete i.rel;delete i.mk;return i});delete s.items;return refresh()}
+ if(op==='pdel'){pdelete(s,arg);return refresh()}
+ if(op==='prest'){Object.values(s.po||{}).forEach(x=>delete x.del);return refresh()}
+ if(op==='padd'){if(paddRow(s))refresh();return}
+ if(c.b){own(s);c=mctx()}
+ const it=c.it,U=(c.meta.unit||'Module').toLowerCase(),[i,k]=String(arg).split(':').map(Number),x=it[i],copy=o=>JSON.parse(JSON.stringify(o));
+ const newM=()=>{const m=Math.max(0,...mods(it).map(q=>q.m))+1;it.forEach(q=>{if(q.a&&q.a[0]===m)q.a[0]=m+1});return m},newX=()=>Math.max(0,...examNums(it))+1;
+ const endIdx=()=>{const q=it.findIndex(z=>z.f||z.a);return q<0?it.length:q};
+ if(op==='madd'){const m=newM();it.splice(endIdx(),0,{h:1,m,n:'New '+U},{s:nextS(it),m,t:['New topic'],hr:3});OPEN.add(m)}
+ else if(op==='mup'||op==='mdn'){const M=mods(it),p=M.indexOf(x),o=M[p+(op==='mup'?-1:1)];if(!o)return;const [a,b]=op==='mup'?[o,x]:[x,o],ia=it.indexOf(a),ib=it.indexOf(b),eb=blockEnd(it,ib);
+  it.splice(ia,eb-ia,...it.slice(ib,eb),...it.slice(ia,ib))}
+ else if(op==='mdup'){const m=newM(),blk=copy(it.slice(i,blockEnd(it,i)).filter(q=>!q.x));blk.forEach(q=>q.m=m);blk[0].n+=' (copy)';it.splice(blockEnd(it,i),0,...blk);c.bs.forEach(b=>lmF(b)[m]=lmF(b)[x.m]||'');OPEN.add(m)}
+ else if(op==='mdel'){if(!confirm(`Delete ${U} ${T(x.m)} "${x.n}" and all its sessions? Exams are kept.`))return;
+  const e=blockEnd(it,i),keep=it.slice(i,e).filter(q=>q.x);it.splice(i,e-i,...keep);for(let q=it.length-1;q>=0;q--)if(it[q].a&&it[q].a[0]===x.m&&confirm('Also delete the assignment "'+it[q].a[1]+'"?'))it.splice(q,1);
+  c.bs.forEach(b=>delete lmF(b)[x.m]);delete c.lm[x.m];OPEN.delete(x.m)}
+ else if(op==='sadd')addToModule(it,x.m,{s:nextS(it),m:x.m,t:['New topic'],hr:3});
+ else if(op==='up'||op==='dn'){const j=op==='up'?i-1:i+1;if(!it[j]||!it[j].s&&!it[j].x)return;[it[i],it[j]]=[it[j],it[i]]}
+ else if(op==='dup')it.splice(i+1,0,copy(x));
+ else if(op==='del'){if(x.s&&!confirm('Delete session '+x.s+'?'))return;it.splice(i,1)}
+ else if(op==='eadd')placeExam(it,{x:[newX()]},String(x.m));
+ else if(op==='xadd')placeExam(it,{x:[newX()]},'end');
+ else if(op==='xdel'){x.x=x.x.filter(n=>n!==k);if(x.nm)delete x.nm[k];if(!x.x.length)it.splice(i,1);if(!examNums(it).includes(k))c.bs.forEach(b=>delete exO(b)[k])}
+ else if(op==='aadd')it.push({a:[(mods(it)[0]||{m:1}).m,'New assignment']});
+ else if(op==='oadd')it.unshift({o:1,hr:3});
+ else if(op==='fadd')it.splice(endIdx(),0,{f:1});
+ else if(op==='rm')renumberModules(c);
+ else if(op==='rx')renumberExams(c);
+ else if(op==='rs')renumberSessions(it);
+ renorm(it);refresh()}
+function mfield(el){const s=DB[cur],f=el.dataset.mf,v=el.value.trim();let c=mctx();
+ if(f==='xd'){const k=el.dataset.ek;if(v)exO(s)[k]=v;else delete exO(s)[k];return refresh()}
+ if(f==='pd'||f==='pa'||f==='ph'){if(f==='pd'){setPDate(el.dataset.i,v,false);LAST=null;return refresh()}const r=prow(s,el.dataset.i),key={pa:'a',ph:'h'}[f];if(v)r[key]=v;else if(el.dataset.i[0]!=='x')delete r[key];return refresh()}
+ if(f==='lec'){c.lm[c.it[+el.dataset.i].m]=v;return refresh()}
+ if(c.b){own(s);c=mctx()}
+ const it=c.it,i=+el.dataset.i,x=it[i],k=+el.dataset.ek;if(!x)return;
+ if(f==='n'){if(v)x.n=v}
+ else if(f==='m'){const n=Math.floor(+v),old=x.m;if(!(n>0)||n===old)return drawM();if(mods(it).some(q=>q.m===n)){alert('That number is already used.');return drawM()}
+  const map={[old]:n};it.slice(i,blockEnd(it,i)).forEach(q=>{if(q.h||q.s)q.m=n});it.forEach(q=>{if(q.a&&q.a[0]===old)q.a[0]=n});c.bs.forEach(b=>b.lm=remapKeys(lmF(b),map));if(!c.b)c.meta.lm=remapKeys(c.meta.lm,map);OPEN.delete(old);OPEN.add(n)}
+ else if(f==='s'){if(v)x.s=v}
+ else if(f==='hr'){if(+v>0)x.hr=+v}
+ else if(f==='t'){const t=v.split('\n').map(q=>q.trim()).filter(Boolean);if(t.length)x.t=t}
+ else if(f==='move'){it.splice(i,1);x.m=+v;addToModule(it,+v,x);OPEN.add(+v)}
+ else if(f==='xno'){const n=Math.floor(+v);if(!(n>0)||n===k)return drawM();if(examNums(it).includes(n)){alert('That exam number is already used.');return drawM()}
+  x.x=x.x.map(q=>q===k?n:q);if(x.nm&&x.nm[k]){x.nm[n]=x.nm[k];delete x.nm[k]}c.bs.forEach(b=>b.ex=remapKeys(exO(b),{[k]:n}))}
+ else if(f==='xnm'){x.nm=x.nm||{};if(v)x.nm[k]=v;else delete x.nm[k]}
+ else if(f==='xpos'){const one={x:[k]};if(x.nm&&x.nm[k]){one.nm={[k]:x.nm[k]};delete x.nm[k]}x.x=x.x.filter(q=>q!==k);if(!x.x.length)it.splice(i,1);placeExam(it,one,v)}
+ else if(f==='am')x.a[0]=+v;
+ else if(f==='at')x.a[1]=v;
+ else if(f==='rel'){x.rel=v}
+ else if(f==='mk'){x.mk=v}
+ else if(f==='on')x.n=v;
+ else if(f==='fn'){x.n=v;if(c.b&&s.tx)delete s.tx.final}
+ if(f==='on'&&c.b&&s.tx)delete s.tx.orient;
+ renorm(it);refresh()}
+$('v-m').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b)mop(b.dataset.op,b.dataset.i)});
+$('v-m').addEventListener('change',e=>{if(e.target.id==='mt'){MT_=e.target.value;OPEN.clear();return drawM()}if(e.target.dataset.mf)mfield(e.target)});
+$('mmods').addEventListener('toggle',e=>{const m=+e.target.dataset.mod;e.target.open?OPEN.add(m):OPEN.delete(m)},true);
+/* undo, redo, backup */
+function restore(from,to){if(!from.length)return;to.push(SNAP);SNAP=from.pop();[DB,SY]=JSON.parse(SNAP);if(!DB[cur])cur=Object.keys(DB)[0];if(!SY[sc])sc=DS();LAST=null;persist();fillSel();load();
+ if(!$('v-b').hidden)listB();if(!$('v-s').hidden)loadS();drawM()}
+$('undo').onclick=()=>restore(UN,RE);$('redo').onclick=()=>restore(RE,UN);
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({DB,SY,cur})],{type:'application/json'}));a.download='batch_planner_backup_'+iso(new Date())+'.json';a.click()};
+$('rs').onclick=()=>$('rsf').click();
+$('rsf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(_){}
+ if(!d||!d.DB||!d.SY||!Object.keys(d.DB).length||!Object.values(d.SY).every(y=>Array.isArray(y.items)&&y.meta))return alert('This is not a planner backup file.');
+ if(!confirm('Replace ALL batches and syllabuses with the backup?'))return;
+ Object.values(d.SY).forEach(y=>{if(!/^data:image\/[\w+.-]+;base64,[A-Za-z0-9+\/=]*$/.test(y.meta.logo||''))y.meta.logo=''});
+ DB=d.DB;SY=d.SY;cur=DB[d.cur]?d.cur:Object.keys(DB)[0];sc=DS();save();fillSel();load();show('b')})};
+
+/* ---- date changes ---- */
+function setLDate(ix,v,one){const s=DB[cur];own(s);const x=s.items[ix];if(!x)return;delete x.one;
+ if(!v)delete x.dov;else{x.dov=v;if(one)x.one=1;else s.items.slice(ix+1).forEach(i=>{delete i.dov;delete i.one})}}
+function setPDate(j,v,one){const s=DB[cur];j=String(j);const r=prow(s,j);if(j[0]==='x'){if(v)r.d=v;return}delete r.one;
+ if(!v)delete r.d;else{r.d=v;if(one)r.one=1;else for(const[k,o]of Object.entries(s.po))if(+k>+j){delete o.d;delete o.one}}}
+let DTG=null;
+$('out').addEventListener('click',e=>{const t=e.target.closest('[data-dt]');if(!t)return;const[k,i]=t.dataset.dt.split(':');DTG={k,i};$('dtv').value=t.dataset.v;$('dtf').checked=true;$('dlg').showModal()});
+function applyDate(v){const{k,i}=DTG,one=!$('dtf').checked;$('dlg').close();if(k==='l')setLDate(+i,v,one);else setPDate(i,v,one);LAST=null;save();buildEX();buildLT();render()}
+$('dtok').onclick=()=>{if($('dtv').value)applyDate($('dtv').value)};$('dtauto').onclick=()=>applyDate('');$('dtno').onclick=()=>$('dlg').close();
+const dirty=t=>t.matches('[contenteditable]')?t.innerText.trim()!==(t.dataset.o??''):t.matches('textarea,input:not([type=checkbox])')&&t.value!==t.defaultValue;
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||dirty(e.target))return;const k=e.key.toLowerCase();
+ if(k==='z'){e.preventDefault();restore(e.shiftKey?RE:UN,e.shiftKey?UN:RE)}else if(k==='y'){e.preventDefault();restore(RE,UN)}});
+document.addEventListener('change',e=>{if(e.target.matches('textarea,input[type=text],input[type=number],input[type=date]'))e.target.defaultValue=e.target.value});
+document.addEventListener('focusout',()=>{LAST=null});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)$(b.dataset.u==='u'?'undo':'redo').click()});
+/* ---- extra columns in the printed plan (inserted after the topic column) ---- */
+function addCols(cols){const t=$('out').querySelector('table.g10');if(!t||!cols.length)return;const N=cols.length,cg=[...t.querySelectorAll('col')];
+ cg[3].setAttribute('width',Math.max(130,296-70*N));cols.forEach(()=>{const c=document.createElement('col');c.setAttribute('width',70);cg[3].after(c)});
+ t.style.width=(723+Math.max(0,70*N-166))+'px';
+ for(const tr of t.rows){if(tr.classList.contains('cn'))continue;let p=0,cell=null;for(const c of tr.cells){if(p+c.colSpan>3){cell=c;break}p+=c.colSpan}if(!cell)continue;
+  if(!tr.dataset.cx){cell.colSpan+=N;continue}
+  const k=tr.dataset.cx,span=cell.rowSpan;let h='';for(const col of cols){
+   if(k==='head')h+=`<th>${esc(col.name)}</th>`;else{const ix=+k,x=items(DB[cur])[ix],v=(x.c||{})[col.id]||'';
+   h+=`<td rowspan="${span}" class="ct">${EDIT?`<span class="ed" contenteditable data-f="cc:${col.id}" data-i="${ix}" data-o="${esc(v)}">${esc(v)}</span>`:esc(v)}</td>`}}
+  cell.insertAdjacentHTML('afterend',h)}}
+/* ---- syllabus builder ---- */
+const KIND={o:'Orientation',h:'Module',s:'Session',x:'Exam',f:'Final project',a:'Assignment'};
+const kind=i=>Object.keys(KIND).find(k=>i[k]!==undefined);
+function newItem(k,it){if(k==='h'){const m=Math.max(0,...mods(it).map(q=>q.m))+1;it.forEach(q=>{if(q.a&&q.a[0]===m)q.a[0]=m+1});return{h:1,m,n:'New module'}}
+ if(k==='s')return{s:nextS(it),m:0,t:['New topic'],hr:3};if(k==='x')return{x:[Math.max(0,...examNums(it))+1]};if(k==='a')return{a:[(mods(it)[0]||{m:1}).m,'New assignment']};
+ if(k==='o')return{o:1,hr:3};return{f:1}}
+const sctx=()=>{const y=SY[sc];return{b:0,n:sc,y,it:y.items,meta:y.meta,lm:y.meta.lm=y.meta.lm||{},bs:Object.values(DB).filter(b=>b.syl===sc&&!b.items)}};
+function syncS(){const m=SY[sc].meta,it=SY[sc].items;$('stx').value=toText(it,m.unit);buildSH();
+ $('sinfo').textContent=`${mods(it).length} modules · ${it.filter(i=>i.s).length} sessions · ${it.reduce((a,i)=>a+((i.s||i.o)?(i.hr||3):0),0)} lecture hours`}
+function drawG(){const y=SY[sc],it=y.items,cols=y.meta.cols||[],ML=mods(it).map(h=>[h.m,'Module '+T(h.m)]);
+ const gi=(f,i,v,type,w,x)=>`<input type="${type}" data-g="${f}" data-i="${i}" value="${esc(v)}" style="width:${w}" ${x||''}>`;
+ $('grid').innerHTML='<tr><th>Row type</th><th>Code / No.</th><th style="min-width:260px">Module name, topics or title</th><th>Hours</th>'+cols.map(c=>`<th>${gi('cn',c.id,c.name,'text','90px')} <button data-gop="cdel" data-i="${c.id}" title="Delete column">✕</button></th>`).join('')+'<th>Insert / move / delete</th></tr>'+
+ it.map((r,i)=>{const k=kind(r);let code='',main='',hr='';
+  if(k==='h'){code=T(r.m);main=gi('n',i,r.n,'text','100%')}
+  else if(k==='s'){code=gi('s',i,r.s,'text','70px');main=`<textarea data-g="t" data-i="${i}" rows="${Math.min(8,r.t.length+1)}" style="width:100%">${esc(r.t.join('\n'))}</textarea>`}
+  else if(k==='x'){code=gi('x',i,r.x.join(', '),'text','70px');main='Exam number(s) are in the Code box'}
+  else if(k==='a'){code=`<select data-g="am" data-i="${i}">${opts([...ML,...(ML.some(q=>q[0]===r.a[0])?[]:[[r.a[0],'Whole course']])],r.a[0])}</select>`;main=gi('at',i,r.a[1],'text','100%')}
+  else main=gi('nm',i,r.n||(k==='o'?'Orientation Program':'Releasing Final Project'),'text','100%');
+  if(k==='s'||k==='o')hr=gi('hr',i,r.hr||3,'number','65px','min="0.5" step="0.5"');
+  return `<tr class="g-${k}"><td><b>${KIND[k]}</b></td><td>${code}</td><td>${main}</td><td>${hr}</td>${cols.map(c=>`<td>${k==='s'||k==='o'?gi('cc:'+c.id,i,(r.c||{})[c.id]||'','text','90px'):''}</td>`).join('')}<td style="white-space:nowrap">${[['ia','＋↑','Insert row above'],['ib','＋↓','Insert row below'],['up','▲','Move up'],['dn','▼','Move down'],['du','⧉','Duplicate'],['de','✕','Delete']].map(([o,l,t])=>`<button data-gop="${o}" data-i="${i}" title="${t}" class="${o==='de'?'d':''}">${l}</button>`).join(' ')}</td></tr>`}).join('')}
+function gop(op,i){const y=SY[sc],it=y.items,m=y.meta;
+ if(op==='col'){const n=(prompt('Name of the new column (for example: Room, Method, Materials):')||'').trim();if(!n)return;m.cols=m.cols||[];if(m.cols.length>=3)return alert('Up to 3 extra columns fit on the page.');m.cols.push({id:'c'+Date.now().toString(36),name:n})}
+ else if(op==='cdel'){if(!confirm('Delete this column and what is typed in it?'))return;m.cols=m.cols.filter(c=>c.id!==i);it.forEach(r=>{if(r.c)delete r.c[i]})}
+ else{i=+i;const k=$('gk').value;
+  if(op==='add')it.push(newItem(k,it));
+  else if(op==='ia'||op==='ib')it.splice(i+(op==='ib'),0,newItem(k,it));
+  else if(op==='up'||op==='dn'){const j=op==='up'?i-1:i+1;if(!it[j])return;[it[i],it[j]]=[it[j],it[i]]}
+  else if(op==='du'){const c=JSON.parse(JSON.stringify(it[i]));if(c.h){const n=newItem('h',it);c.m=n.m}it.splice(i+1,0,c)}
+  else if(op==='de'){if(!confirm('Delete this '+KIND[kind(it[i])].toLowerCase()+' row?'))return;it.splice(i,1)}
+  renorm(it);renumberModules(sctx());renorm(it)}
+ save();syncS();drawG()}
+$('gcard').addEventListener('click',e=>{const b=e.target.closest('[data-gop]');if(b)gop(b.dataset.gop,b.dataset.i)});
+$('grid').addEventListener('change',e=>{const el=e.target,f=el.dataset.g;if(!f)return;const v=el.value.trim(),y=SY[sc],r=y.items[+el.dataset.i];
+ if(f==='cn'){const c=y.meta.cols.find(c=>c.id===el.dataset.i);if(c&&v)c.name=v}
+ else if(f==='n'){if(v)r.n=v}else if(f==='s'){if(v)r.s=v}
+ else if(f==='t'){const t=v.split('\n').map(q=>q.trim()).filter(Boolean);if(t.length)r.t=t}
+ else if(f==='x'){const n=(v.match(/\d+/g)||[]).map(Number);if(n.length)r.x=n}
+ else if(f==='am')r.a[0]=+v;else if(f==='at')r.a[1]=v;else if(f==='nm')r.n=v;
+ else if(f==='hr'){if(+v>0)r.hr=+v}else if(f.startsWith('cc:'))(r.c=r.c||{})[f.slice(3)]=v;
+ save();syncS()});
+$('gbatch').onclick=()=>{const n=(prompt('New batch name for "'+sc+'":')||'').trim();if(!n)return;if(DB[n])return alert('That batch already exists.');
+ const sd=prompt('Batch start date (YYYY-MM-DD):',nextMon());if(!sd||isNaN(pd(sd)))return alert('Invalid date.');DB[n]=def(n,sd,sc);cur=n;save();fillSel();load();show('p')};
+/* keep extra-column values when the text box or hours table rebuilds the rows */
+function carry(old,neu){const key=i=>i.s?i.s+'|'+i.t[0]:i.o?'o':null,m=new Map(old.filter(i=>i.c&&key(i)).map(i=>[key(i),i.c]));neu.forEach(i=>{const c=key(i)&&m.get(key(i));if(c)i.c=c});return neu}
+
+$('undo2').onclick=()=>$('undo').click();$('redo2').onclick=()=>$('redo').click();
+/* batches */
+$('nb').onclick=()=>{const n=(prompt('New batch name (e.g. Batch 10):')||'').trim();if(!n)return;if(DB[n])return alert('That batch already exists.');
+ const sd=prompt('Batch start date (YYYY-MM-DD):',nextMon());if(!sd||isNaN(pd(sd)))return alert('Invalid date.');
+ let sy=(DB[cur]&&DB[cur].syl)||DS();const ns=Object.keys(SY);if(ns.length>1){const q=prompt('Syllabus for this batch – type its name:\n'+ns.map(x=>'• '+x).join('\n'),sy);if(q===null)return;if(!SY[q.trim()])return alert('Syllabus not found.');sy=q.trim()}
+ DB[n]=def(n,sd,sy);cur=n;save();fillSel();load();show('p')};
+$('bl').addEventListener('click',e=>{const a=e.target.dataset.a,n=e.target.dataset.n;if(!a)return;
+ if(a==='o'){cur=n;save();fillSel();load();show('p')}
+ if(a==='d'){const c=(prompt('Name for the copy:')||'').trim();if(!c||DB[c])return;DB[c]=JSON.parse(JSON.stringify(DB[n]));DB[c].name=c;save();listB()}
+ if(a==='x'){if(!confirm('Delete batch '+n+'?'))return;delete DB[n];if(!Object.keys(DB).length)DB['Batch 1']=def('Batch 1',nextMon(),DS());if(!DB[cur])cur=Object.keys(DB)[0];save();fillSel();listB()}});
+$('sel').onchange=()=>{cur=$('sel').value;save();load()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+build();if(!Object.keys(DB).length){DB['Batch 1']=def('Batch 1',nextMon(),DS());cur='Batch 1'}if(!DB[cur])cur=Object.keys(DB)[0];sc=DS();fillSel();load();show('b');SNAP=JSON.stringify([DB,SY]);
+</script></body></html>
